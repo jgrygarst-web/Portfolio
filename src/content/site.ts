@@ -2,7 +2,7 @@ import { cs } from "./cs";
 import { en } from "./en";
 import type { Content, Locale } from "./types";
 
-export type SocialIcon = "linkedin" | "credly" | "instagram" | "mail";
+export type SocialIcon = "github" | "credly" | "instagram" | "mail";
 
 export type SocialLink = {
   label: string;
@@ -18,10 +18,16 @@ export const site = {
   url: "https://grygar.me",
   socials: [
     {
-      label: "LinkedIn",
-      handle: "jakub-grygar",
-      href: "https://www.linkedin.com/in/jakub-grygar-b912a9438",
-      icon: "linkedin",
+      label: "GitHub",
+      handle: "JakoubekYT",
+      href: "https://github.com/JakoubekYT",
+      icon: "github",
+    },
+    {
+      label: "GitHub (Web & Portfolio)",
+      handle: "jgrygarst-web",
+      href: "https://github.com/jgrygarst-web",
+      icon: "github",
     },
     {
       label: "Credly",
@@ -31,7 +37,7 @@ export const site = {
     },
     {
       label: "Instagram",
-      handle: "k.grygi",
+      handle: "@k.grygi",
       href: "https://www.instagram.com/k.grygi",
       icon: "instagram",
     },

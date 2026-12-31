@@ -33,13 +33,8 @@ export function CopyEmail({
   }
 
   return (
-    <button
-      type="button"
-      onClick={handleCopy}
-      aria-live="polite"
-      className="inline-flex w-fit items-center gap-2 rounded-md border border-line px-3 py-1.5 text-xs text-muted transition-colors hover:text-fg"
-    >
-      {copied ? <CheckIcon className="size-3.5" /> : <CopyIcon className="size-3.5" />}
+    <button type="button" onClick={handleCopy} aria-live="polite" className="copy-email">
+      {copied ? <CheckIcon className="icon-xs" /> : <CopyIcon className="icon-xs" />}
       {copied ? copiedLabel : label}
     </button>
   );

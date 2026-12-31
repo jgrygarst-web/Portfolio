@@ -3,10 +3,10 @@ import { Portfolio } from "@/components/Portfolio";
 import { site } from "@/content/site";
 
 const description =
-  "IT student based in Ostrava, Czechia. Web, VR and AI applications, CAD documentation and the winning project of AT&T Hackathon Junior 2026.";
+  "IT student in Ostrava, Czechia. AT&T Hackathon Junior 2026 Winner (NoPrez), Samsung Solve for Tomorrow TOP 30 (SKAPLAR), web, 3D/VR, AI, CAD documentation and enterprise homelab infrastructure.";
 
 export const metadata: Metadata = {
-  title: { absolute: "Jakub Grygar — Web, VR & AI" },
+  title: { absolute: "Jakub Grygar — Web, VR, AI & CAD" },
   description,
   alternates: {
     canonical: "/en",
@@ -20,13 +20,22 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: `${site.url}/en`,
     siteName: `${site.name} — Portfolio`,
-    title: "Jakub Grygar — Web, VR & AI",
+    title: "Jakub Grygar — Web, VR, AI & CAD",
     description,
+    images: [
+      {
+        url: "/images/hackathon-winner.jpg",
+        width: 1280,
+        height: 800,
+        alt: "Jakub Grygar and Team AYA on stage at AT&T Hackathon Junior 2026",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Jakub Grygar — Web, VR & AI",
+    title: "Jakub Grygar — Web, VR, AI & CAD",
     description,
+    images: ["/images/hackathon-winner.jpg"],
   },
 };
 

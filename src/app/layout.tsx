@@ -1,29 +1,31 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
-import { Geist, Geist_Mono } from "next/font/google";
+import { IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
 import "./globals.css";
 import { content, site } from "@/content/site";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const plexSans = IBM_Plex_Sans({
+  variable: "--font-plex-sans",
   subsets: ["latin", "latin-ext"],
+  weight: ["400", "500", "600"],
   display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const plexMono = IBM_Plex_Mono({
+  variable: "--font-plex-mono",
   subsets: ["latin", "latin-ext"],
+  weight: ["400", "500", "600"],
   display: "swap",
 });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: "Jakub Grygar — Web, VR a AI",
+    default: "Jakub Grygar — Web, VR, AI & CAD",
     template: `%s — ${site.name}`,
   },
   description:
-    "Student informačních technologií v Ostravě. Web, VR a AI aplikace, CAD dokumentace a vítězný projekt AT&T Hackathonu Junior 2026.",
+    "Student informačních technologií v Ostravě. Vítěz AT&T Hackathonu Junior 2026 (NoPrez), TOP 30 Samsung Solve for Tomorrow (SKAPLAR), webové, VR a AI aplikace, CAD dokumentace i vlastní serverová infrastruktura.",
   applicationName: `${site.name} — Portfolio`,
   authors: [{ name: site.name, url: site.url }],
   creator: site.name,
@@ -39,15 +41,24 @@ export const metadata: Metadata = {
     locale: "cs_CZ",
     url: site.url,
     siteName: `${site.name} — Portfolio`,
-    title: "Jakub Grygar — Web, VR a AI",
+    title: "Jakub Grygar — Web, VR, AI & CAD",
     description:
-      "Student informačních technologií v Ostravě. Web, VR a AI aplikace, CAD dokumentace a vítězný projekt AT&T Hackathonu Junior 2026.",
+      "Student IT v Ostravě. Vítěz AT&T Hackathonu Junior 2026 (NoPrez), TOP 30 Samsung Solve for Tomorrow (SKAPLAR), živé webové, 3D/VR a AI projekty.",
+    images: [
+      {
+        url: "/images/hackathon-winner.jpg",
+        width: 1280,
+        height: 800,
+        alt: "Jakub Grygar a tým AYA na pódiu AT&T Hackathon Junior 2026",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Jakub Grygar — Web, VR a AI",
+    title: "Jakub Grygar — Web, VR, AI & CAD",
     description:
-      "Student informačních technologií v Ostravě. Web, VR a AI aplikace, CAD dokumentace a vítězný projekt AT&T Hackathonu Junior 2026.",
+      "Student IT v Ostravě. Vítěz AT&T Hackathonu Junior 2026 (NoPrez), TOP 30 Samsung Solve for Tomorrow (SKAPLAR), živé webové, 3D/VR a AI projekty.",
+    images: ["/images/hackathon-winner.jpg"],
   },
 };
 
@@ -58,7 +69,7 @@ export const viewport: Viewport = {
 /**
  * Nastaví režim ještě před prvním vykreslením, aby stránka neblikla bíle.
  */
-const themeScript = `try{var s=localStorage.getItem("theme");var d=s?s==="dark":window.matchMedia("(prefers-color-scheme: dark)").matches;document.documentElement.classList.toggle("dark",d)}catch(e){}`;
+const themeScript = `document.documentElement.classList.add("js");try{var s=localStorage.getItem("theme");var d=s?s==="dark":window.matchMedia("(prefers-color-scheme: dark)").matches;document.documentElement.classList.toggle("dark",d)}catch(e){}`;
 
 const personJsonLd = {
   "@context": "https://schema.org",
@@ -66,7 +77,7 @@ const personJsonLd = {
   name: site.name,
   url: site.url,
   email: `mailto:${site.email}`,
-  jobTitle: "Student informačních technologií a vývojář",
+  jobTitle: "Student informačních technologií, vývojář a CAD projektant",
   description: content.cs.hero.bio,
   address: {
     "@type": "PostalAddress",
@@ -78,8 +89,9 @@ const personJsonLd = {
     name: content.cs.education.fullName,
   },
   award: [
-    "AT&T Hackathon Junior 2026 — 1. místo, celkový vítěz",
-    "AT&T Hackathon Junior 2026 — 1. místo, nejlepší nápad",
+    "AT&T Hackathon Junior 2026 — 1. místo, celkový vítěz (NoPrez)",
+    "AT&T Hackathon Junior 2026 — 1. místo, nejlepší nápad (NoPrez)",
+    "Samsung Solve for Tomorrow 2026/2027 — TOP 30 týmů ČR/SR (SKAPLAR)",
   ],
   sameAs: site.socials
     .filter((social) => social.icon !== "mail")
@@ -91,7 +103,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html
       lang="cs"
       suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable}`}
+      className={`${plexSans.variable} ${plexMono.variable}`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />

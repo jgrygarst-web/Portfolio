@@ -1,29 +1,24 @@
 import type { Content } from "@/content/types";
-import { Section } from "@/components/Section";
-import { ToolIcon } from "@/components/icons";
 
 export function Skills({ c }: { c: Content }) {
   return (
-    <Section
-      id="skills"
-      title={c.skills.title}
-      lead={c.skills.lead}
-      icon={<ToolIcon className="size-5" />}
-    >
-      <dl className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+    <div className="skills-ledger">
+      <header className="skills-heading">
+        <h2 id="skills-heading">{c.skills.title}</h2>
+        <p>{c.skills.lead}</p>
+      </header>
+      <dl className="skill-groups">
         {c.skills.items.map((group) => (
-          <div key={group.title} className="card">
-            <dt className="text-sm font-semibold text-fg">{group.title}</dt>
-            <dd className="mt-3 flex flex-wrap gap-1.5">
+          <div key={group.title} className="skill-group">
+            <dt>{group.title}</dt>
+            <dd>
               {group.items.map((item) => (
-                <span key={item} className="chip">
-                  {item}
-                </span>
+                <span key={item}>{item}</span>
               ))}
             </dd>
           </div>
         ))}
       </dl>
-    </Section>
+    </div>
   );
 }

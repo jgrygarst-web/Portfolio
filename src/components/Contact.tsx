@@ -2,59 +2,75 @@ import type { Content } from "@/content/types";
 import { site } from "@/content/site";
 import { ArrowUpRight, MailIcon, SocialGlyph } from "@/components/icons";
 import { CopyEmail } from "@/components/CopyEmail";
-import { Section } from "@/components/Section";
+import { MessageForm } from "@/components/MessageForm";
 
 export function Contact({ c }: { c: Content }) {
-  const socials = site.socials.filter((social) => social.icon !== "mail");
+  const github = site.socials.find((social) => social.icon === "github");
+  const credly = site.socials.find((social) => social.icon === "credly");
 
   return (
-    <Section
-      id="contact"
-      title={c.contact.title}
-      lead={c.contact.lead}
-      icon={<MailIcon className="size-5" />}
-    >
-      <div className="card">
-        <div className="grid gap-8 sm:grid-cols-[minmax(0,1fr)_auto] sm:gap-12">
+    <section id="contact" className="contact-section" aria-labelledby="contact-title">
+      <div className="wrap">
+        <div className="contact-heading">
           <div>
-            <a
-              href={`mailto:${site.email}`}
-              className="link-underline inline-flex items-center gap-2 text-2xl font-semibold tracking-tight text-fg sm:text-3xl"
-            >
-              {site.email}
-              <ArrowUpRight className="size-4 text-muted" />
-            </a>
-            <div className="mt-4">
-              <CopyEmail
-                email={site.email}
-                label={c.contact.copy}
-                copiedLabel={c.contact.copied}
-              />
+            <p className="section-kicker">{c.contact.title}</p>
+            <h2 id="contact-title">{c.contact.heading}</h2>
+          </div>
+          <p className="contact-lead">{c.contact.lead}</p>
+        </div>
+
+        <div className="contact-channels">
+          <div className="contact-channel">
+            <span className="channel-icon" aria-hidden="true">
+              <MailIcon />
+            </span>
+            <div>
+              <p className="channel-label">E-mail</p>
+              <a className="channel-value" href={`mailto:${site.email}`}>
+                {site.email}
+                <ArrowUpRight className="icon-sm" />
+              </a>
+              <div className="channel-action">
+                <CopyEmail email={site.email} label={c.contact.copy} copiedLabel={c.contact.copied} />
+              </div>
             </div>
           </div>
 
-          <div>
-            <p className="text-xs uppercase tracking-wide text-muted">
-              {c.contact.elsewhere}
-            </p>
-            <ul className="mt-3 space-y-2">
-              {socials.map((social) => (
-                <li key={social.label}>
-                  <a
-                    href={social.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group inline-flex items-center gap-2 text-sm text-body transition-colors hover:text-fg"
-                  >
-                    <SocialGlyph className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5" name={social.icon} />
-                    {social.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
+          {github ? (
+            <a className="contact-channel" href={github.href} target="_blank" rel="noopener noreferrer">
+              <span className="channel-icon" aria-hidden="true">
+                <SocialGlyph name="github" />
+              </span>
+              <div>
+                <p className="channel-label">GitHub</p>
+                <span className="channel-value">
+                  @{github.handle}
+                  <ArrowUpRight className="icon-sm" />
+                </span>
+                <p className="channel-note">{c.contact.githubNote}</p>
+              </div>
+            </a>
+          ) : null}
+
+          {credly ? (
+            <a className="contact-channel" href={credly.href} target="_blank" rel="noopener noreferrer">
+              <span className="channel-icon" aria-hidden="true">
+                <SocialGlyph name="credly" />
+              </span>
+              <div>
+                <p className="channel-label">Credly</p>
+                <span className="channel-value">
+                  {credly.handle}
+                  <ArrowUpRight className="icon-sm" />
+                </span>
+                <p className="channel-note">{c.certifications.profile}</p>
+              </div>
+            </a>
+          ) : null}
         </div>
+
+        <MessageForm c={c} />
       </div>
-    </Section>
+    </section>
   );
 }

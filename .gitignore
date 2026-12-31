@@ -39,3 +39,10 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local workspace scratch & subprojects
+/delivery-syndicate/
+/.design-preview/
+design-detail.cjs
+design-shots.cjs
+probe-*.cjs
