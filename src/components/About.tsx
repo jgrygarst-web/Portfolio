@@ -2,18 +2,21 @@ import type { Content } from "@/content/types";
 import { site } from "@/content/site";
 import { Education } from "./Education";
 import { Experience } from "./Experience";
-import { PixelIcon } from "./PixelIcon";
+import { DesktopIcon } from "./DesktopIcon";
 
 export function About({ c }: { c: Content }) {
   return (
-    <section id="about" className="app-content" aria-labelledby="about-title">
-      <h2 id="about-title">
-        <PixelIcon name="face" />
-        {site.name}
-      </h2>
-      <p className="about-role">{c.hero.role}</p>
+    <section id="about" className="app-content profile-page" aria-labelledby="about-title">
+      <header className="profile-header">
+        <DesktopIcon name="about" />
+        <div>
+          <h2 id="about-title">{site.name}</h2>
+          <p>{c.hero.role}</p>
+        </div>
+      </header>
       <p className="app-lead">{c.hero.bio}</p>
-      <dl className="metrics" aria-label={c.ui.metricsLabel}>
+      <h3 id="metrics-title">{c.ui.metricsLabel}</h3>
+      <dl className="metrics" aria-labelledby="metrics-title">
         {c.hero.metrics.map((metric) => (
           <div key={metric.label}>
             <dt>{metric.label}</dt>

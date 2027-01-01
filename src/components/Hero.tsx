@@ -11,19 +11,36 @@ export function Hero({ c }: { c: Content }) {
     <section id="top" className="wrap hero" aria-labelledby="hero-title">
       <div className="hero-copy">
         <p className="greeting">
-          <svg
-            viewBox="0 0 32 32"
-            width="30"
-            height="30"
-            fill="none"
-            stroke="currentColor"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            strokeWidth="2"
-            aria-hidden="true"
-          >
-            <path d="m10.5 19.2-5.3-8a2 2 0 0 1 3.3-2.3l5.2 7.2-6.4-9.9a2 2 0 0 1 3.4-2.1l6.5 9.8L12 5.4a2 2 0 0 1 3.4-2.1L22.5 14l-.6-4.4c-.5-3.9 3.1-4.5 4-1.2l2 8.3c1.5 6-1.1 10-5.1 12.1-4 2.2-9.3 1.2-12.5-2.5L4 18.9c-1.8-2.4 1.2-4.8 3.1-2.9l3.4 3.2Z" />
-            <path d="M22.5 14c-3.9.9-6.9 4.2-5.9 8.5M2 23l2.2 2.9M5 28l1.2 1.1M22 1.5c2.3-.1 5 1.4 6.2 3.1" />
+          <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+            <defs>
+              <radialGradient id="buddy" cx=".35" cy=".2" r=".8">
+                <stop stopColor="#ebffbc" />
+                <stop offset=".33" stopColor="#99e75c" />
+                <stop offset=".75" stopColor="#44ac2e" />
+                <stop offset="1" stopColor="#288219" />
+              </radialGradient>
+            </defs>
+            <ellipse cx="16" cy="28.4" rx="12.5" ry="2.6" fill="#12275f" opacity=".2" />
+            <g fill="url(#buddy)" stroke="#247721">
+              <path d="M12 14C6 16 4 22 4 25.5c0 5 24 5 24 0 0-3.5-2-9.5-8-11.5Z" />
+              <circle cx="16" cy="9.5" r="8" />
+            </g>
+            <ellipse
+              cx="14"
+              cy="5.6"
+              rx="4"
+              ry="2"
+              fill="#fff"
+              opacity=".63"
+              transform="rotate(-17 14 5.6)"
+            />
+            <path
+              d="M12 17q-4 2-5 7"
+              fill="none"
+              stroke="#d7ffb0"
+              strokeWidth="1.7"
+              strokeLinecap="round"
+            />
           </svg>
           {c.hero.greeting}
         </p>

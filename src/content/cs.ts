@@ -390,6 +390,12 @@ export const cs: Content = {
   },
   about: "O mně",
   desktop: {
+    screen: {
+      title: "Nastavení obrazovky",
+      softness: "Rozmazání obrazu",
+      lines: "Řádkování CRT",
+      reset: "Výchozí",
+    },
     title: "Plocha",
     start: "Start",
     home: "Zpět na úvod",

@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useRef, useState } from "react";
 import type { Content, Project } from "@/content/types";
 import { ArrowUpRight, CloseIcon, GithubIcon, GridIcon, ListIcon, TrophyIcon } from "./icons";
-import { PixelIcon } from "./PixelIcon";
+import { DesktopIcon } from "./DesktopIcon";
 
 type Labels = Pick<Content["projects"], "title" | "grid" | "list" | "detail"> & { close: string };
 
@@ -22,8 +22,8 @@ function ProjectCard({
   const image = cover?.src ?? project.image;
 
   return (
-    <article className="project-card">
-      <div className="project-media">
+    <article className="project-file">
+      <div className="file-preview">
         {image && (
           <Image
             src={image}
@@ -34,7 +34,7 @@ function ProjectCard({
           />
         )}
         {(project.icon === "vr" || project.icon === "band") && (
-          <span className="award">
+          <span className="file-award">
             <TrophyIcon />
             {project.badge}
           </span>
@@ -53,10 +53,6 @@ function ProjectCard({
         </h3>
         <p>{project.tagline}</p>
       </div>
-      <span className="round-arrow">
-        <ArrowUpRight />
-      </span>
-
       <dialog
         className="project-dialog"
         ref={dialog}
@@ -67,12 +63,7 @@ function ProjectCard({
       >
         <div className="detail-content">
           <div className="detail-header">
-            <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
-              <path d="M1 4h7l2 2h7v10H1Z" fill="#ffcc47" stroke="#985809" />
-              <path d="M3 7h13v7H3Z" fill="#fff" stroke="#ad8636" />
-              <path d="M1 16 4 9h15l-3 7Z" fill="#ffdd6b" stroke="#99550f" />
-              <path d="M2 15 5 10h13" fill="none" stroke="#fff4ba" />
-            </svg>
+            <DesktopIcon name="projects" />
             <h3 id={titleId}>{project.title}</h3>
             <button
               type="button"
@@ -94,7 +85,10 @@ function ProjectCard({
               />
             )}
             <div className="detail-body">
-              <p className="eyebrow">{project.badge}</p>
+              <p className="eyebrow">
+                {(project.icon === "vr" || project.icon === "band") && <DesktopIcon name="competitions" />}
+                {project.badge}
+              </p>
               <h4>{project.tagline}</h4>
               <p className="description">{project.description}</p>
               <ul className="tags">
@@ -114,7 +108,7 @@ function ProjectCard({
                   rel="noopener noreferrer"
                   className={`btn ${kind === "live" ? "btn-blue" : "btn-outline"}`}
                 >
-                  {kind === "repo" && <GithubIcon />}
+                  {kind === "repo" ? <GithubIcon /> : <DesktopIcon name="clients" />}
                   {label} <ArrowUpRight />
                 </a>
               ))}
@@ -139,9 +133,9 @@ export function ProjectGallery({
 
   return (
     <>
-      <div className="section-heading">
+      <div className="folder-heading">
         <h2 id="projects-title">
-          <PixelIcon name="folder" />
+          <DesktopIcon name="projects" />
           {labels.title}
         </h2>
         <div className="view-switch" role="group" aria-label={labels.title}>
@@ -153,6 +147,7 @@ export function ProjectGallery({
             onClick={() => setList(false)}
           >
             <GridIcon />
+            <span>{labels.grid}</span>
           </button>
           <button
             type="button"
@@ -162,6 +157,7 @@ export function ProjectGallery({
             onClick={() => setList(true)}
           >
             <ListIcon />
+            <span>{labels.list}</span>
           </button>
         </div>
       </div>

@@ -1,20 +1,23 @@
 import type { Content } from "@/content/types";
 import { site } from "@/content/site";
 import { SocialGlyph } from "./icons";
-import { PixelIcon } from "./PixelIcon";
+import { DesktopIcon } from "./DesktopIcon";
 import { CopyEmail } from "./CopyEmail";
 import { MessageForm } from "./MessageForm";
 
 export function Contact({ c }: { c: Content }) {
   const { contact } = c;
   return (
-    <section id="contact" className="app-content" aria-labelledby="contact-title">
-      <h2 id="contact-title">
-        <PixelIcon name="mail" />
-        {contact.heading}
-      </h2>
-      <p className="app-lead">{contact.lead}</p>
+    <section id="contact" className="app-content profile-page" aria-labelledby="contact-title">
+      <header className="profile-header">
+        <DesktopIcon name="contact" />
+        <div>
+          <h2 id="contact-title">{contact.heading}</h2>
+          <p>{contact.lead}</p>
+        </div>
+      </header>
       <div className="mail-row">
+        <SocialGlyph name="mail" />
         <a href={`mailto:${site.email}`}>{site.email}</a>
         <CopyEmail email={site.email} label={contact.copy} copiedLabel={contact.copied} />
       </div>

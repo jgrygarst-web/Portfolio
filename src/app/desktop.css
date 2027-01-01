@@ -19,7 +19,7 @@
   align-items: center;
   min-height: var(--header);
   border-top: 1px solid var(--line);
-  font: 520 14px/1.4 var(--font-geist-mono), monospace;
+  font: 520 14px/1.4 var(--xp-type);
 }
 .location, .scroll-link, .social-links { display: flex; align-items: center; gap: 10px; }
 .location time { color: var(--muted); font-variant-numeric: tabular-nums; }
@@ -57,7 +57,7 @@
 }
 .dark .xp-surface::before { filter: brightness(.57) saturate(.9) hue-rotate(15deg); }
 .shortcuts, .taskbar, .xp-titlebar {
-  font-family: Tahoma, Verdana, Arial, sans-serif;
+  font-family: var(--xp-type);
   letter-spacing: 0;
   user-select: none;
   color: white;
@@ -131,7 +131,7 @@
   touch-action: none;
 }
 .xp-titlebar > svg { width: 23px; height: 23px; }
-.xp-titlebar strong { font: bold 15px/1.2 Tahoma, Arial, sans-serif; color: white; text-shadow: 1px 1px 1px #072f8a; }
+.xp-titlebar strong { font: bold 16px/1.2 var(--xp-heading); color: white; text-shadow: 1px 1px 1px #072f8a; }
 .xp-controls { margin-left: auto; display: flex; gap: 3px; }
 .xp-controls button {
   position: relative;
@@ -232,7 +232,7 @@
   text-shadow: 1px 1px 2px #035aa5;
   box-shadow: inset 2px 2px 3px #fff5;
 }
-.tray a, .tray .exit, .tray .control-button { display: grid; place-items: center; height: 34px; width: 33px; border: none; border-radius: 3px; }
+.tray a, .tray .exit, .tray .display-toggle, .tray .control-button { display: grid; place-items: center; height: 34px; width: 33px; border: none; border-radius: 3px; }
 .tray a { font-size: 12px; font-weight: 600; }
 .tray time { font-size: 13px; font-variant-numeric: tabular-nums; margin-inline: 4px; }
 .tray .control-button svg, .tray .exit svg { width: 18px; height: 18px; stroke-width: 2; }
@@ -263,7 +263,7 @@
   .taskbar .start-button { font-size: 17px; padding-inline: 7px 15px; gap: 4px; }
   .start-button svg { width: 25px; height: 25px; }
   .tray { padding-inline: 1px; gap: 0; }
-  .tray a, .tray .exit, .tray .control-button { width: 31px; }
+  .tray a, .tray .exit, .tray .display-toggle, .tray .control-button { width: 31px; }
   .tasks { overflow-x: auto; margin: 0 4px; height: 36px; scrollbar-width: none; }
   .tasks button { min-width: 37px; flex-basis: 44px; padding: 0; }
 }
@@ -283,26 +283,6 @@ html:not(.js) :is(.xp-surface,.window-layer,.xp-window,.xp-pane) {
 }
 html:not(.js) .xp-surface::before { display: none; }
 
-/* Curved glass over the desktop. Kept separate from text and pointer handling. */
-.js .xp {
-  --rim: clamp(5px, .65vmin, 10px);
-  --glass: clamp(24px, 5vmin, 65px);
-  background: #101113;
-}
-.js .xp::after, .js .intro::after {
-  content: "";
-  position: absolute;
-  inset: var(--rim);
-  z-index: 99;
-  pointer-events: none;
-  border-radius: var(--glass) / calc(var(--glass) * .87);
-  box-shadow: inset 0 0 0 2px #05070c7a, inset 0 0 13px #000b, inset 0 0 6vmin #050f2866;
-  background:
-    repeating-linear-gradient(to bottom, #f8fbff08 0, #f8fbff08 1px, #03061913 1px, #03061913 2px, transparent 2px, transparent 3px),
-    url("/images/phosphor.svg"),
-    radial-gradient(ellipse at 42% -20%, #fff2, transparent 50%),
-    radial-gradient(ellipse 75% 82% at center, transparent 62%, #0213331f 90%, #03061970);
-}
 .xp-glass {
   position: absolute;
   clip-path: url(#tube);
@@ -311,9 +291,9 @@ html:not(.js) .xp-surface::before { display: none; }
   overflow: hidden;
   background: #4a9cf8;
 }
-.xp-glass .xp-surface::before { filter: blur(.78px) saturate(1.06); }
-.dark .xp-glass .xp-surface::before { filter: brightness(.57) saturate(.9) hue-rotate(15deg) blur(.68px); }
-.xp-glass .shortcuts { inset-block: 24px 12px; filter: blur(.32px); }
+.xp-glass .xp-surface::before { filter: blur(1.1px) saturate(1.06); }
+.dark .xp-glass .xp-surface::before { filter: brightness(.57) saturate(.9) hue-rotate(15deg) blur(1.1px); }
+.xp-glass .shortcuts { inset-block: 24px 12px; }
 .xp-glass .start-button { padding-left: calc(var(--glass) * .52); }
 .xp-glass .tray { padding-right: calc(var(--glass) * .55); }
 .xp-glass .xp-window[data-large=true] .xp-titlebar { padding-inline: calc(var(--glass) * .67); }
@@ -323,12 +303,10 @@ html:not(.js) .xp-surface::before { display: none; }
   .xp-glass .xp-surface .shortcuts { inset: 20px 6px; }
 }
 
-.js .xp:has(.xp-window:not([hidden]))::after,
-.js .xp:has(.start-panel:not([hidden]))::after { opacity: .55; }
-.intro .sparkle, .intro .screen > path { opacity: var(--fade); }
+.intro .glints { opacity: var(--fade); }
 .js .xp:not([data-ready=true]) .xp-glass { pointer-events: none; }
 html:not(.js) .project-dialog:not([open]) { display: block; position: relative; max-height: none; inset: auto; width: 100%; margin-top: 24px; grid-column: 1 / -1; }
-html:not(.js) :is(.view-switch,.project-card .round-arrow,.detail-header,.message-form,.copy-email) { display: none; }
+html:not(.js) :is(.view-switch,.detail-header,.message-form,.copy-email) { display: none; }
 
 /* The first window sits on the same glass as the desktop. */
 .portal {
@@ -337,13 +315,12 @@ html:not(.js) :is(.view-switch,.project-card .round-arrow,.detail-header,.messag
   --shadow-edge: #aca899;
   --panel: #fff;
   --bar: 48px;
-  --rim: clamp(5px, .65vmin, 10px);
-  --glass: clamp(24px, 5vmin, 65px);
+  --rim: clamp(6px, .86vmin, 12px);
+  --glass: clamp(26px, 5vmin, 64px);
   --link: #003896;
   --face: linear-gradient(#fff, #f8f8f7 45%, #e8e7dd 90%, #d2cfbf);
   --face-edge: #174079;
   --toolbar: linear-gradient(#fbfaf5,#ece9dc);
-  --xp-type: Tahoma, "Trebuchet MS", Arial, sans-serif;
 }
 .dark .portal {
   --chrome: #242d40;
@@ -355,8 +332,7 @@ html:not(.js) :is(.view-switch,.project-card .round-arrow,.detail-header,.messag
   --face: linear-gradient(#506583, #364664 80%, #293852);
   --face-edge: #080e22;
 }
-.js .intro { padding: var(--rim); background: #101113; }
-.js .intro::after { opacity: .44; }
+.js .intro { padding: var(--rim); }
 .welcome-glass {
   flex: 1;
   isolation: isolate;
@@ -380,10 +356,10 @@ html:not(.js) :is(.view-switch,.project-card .round-arrow,.detail-header,.messag
   position: absolute;
   inset: 0;
   background: #1768b5 url("/images/meadow.webp") center center / cover no-repeat;
-  filter: blur(.75px);
+  filter: blur(1.1px);
   z-index: -1;
 }
-.dark .welcome-stage::before { filter: brightness(.55) hue-rotate(15deg) blur(.75px); }
+.dark .welcome-stage::before { filter: brightness(.55) hue-rotate(15deg) blur(1.1px); }
 .welcome-window {
   width: min(84vw, 1220px);
   display: flex;
@@ -397,7 +373,24 @@ html:not(.js) :is(.view-switch,.project-card .round-arrow,.detail-header,.messag
 .welcome-window[data-large=true] { width: 100%; align-self: stretch; }
 .welcome-window[data-large=true] .xp-titlebar { padding-inline: var(--glass); }
 .welcome-stage:has([data-large=true]) { padding-block: 0; }
-.welcome-window #obsah { background: var(--panel); }
+.welcome-window #obsah {
+  position: relative;
+  background: radial-gradient(ellipse 75% 100% at 2% 25%, #fff 5%, #f8fcffcc 55%, transparent 89%),
+    linear-gradient(126deg, #f8fbff 12%, #f1f8ff 47%, #aed8ff);
+}
+.dark .welcome-window #obsah {
+  background: radial-gradient(ellipse 65% 90% at 15% 30%, #254e90, transparent 86%),
+    linear-gradient(125deg,#142c55 10%,#102144 54%,#174b8f);
+}
+.welcome-window #obsah::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: url("/images/luna.svg") center bottom / 100% 100% no-repeat;
+  opacity: calc(.92 * var(--fade));
+}
+.dark .welcome-window #obsah::before { opacity: calc(.54 * var(--fade)); }
 .welcome-glass .taskbar { opacity: var(--fade); }
 .welcome-glass .start-button { padding-left: calc(var(--glass) * .6); }
 .welcome-glass .tray { padding-right: calc(var(--glass) * .62); }
@@ -410,14 +403,34 @@ html:not(.js) :is(.view-switch,.project-card .round-arrow,.detail-header,.messag
 .welcome-window .hero h1 {
   font-size: clamp(70px, min(8.7vw, 14vh), 126px);
   line-height: .96;
-  letter-spacing: -.045em;
-  margin-block: 12px 24px;
-  color: var(--ink);
-  text-shadow: 0 2px 0 #7797ce26;
+  letter-spacing: -.055em;
+  margin-block: 10px 24px;
+  font-family: var(--xp-heading);
+  font-weight: 700;
+  color: #093b8a;
+  text-shadow: 0 2px 1px #fff, 2px 4px 5px #4685cc3d;
 }
-.welcome-window .hero-intro { font-size: clamp(17px, 1.45vw, 21px); }
+.welcome-window .hero-intro {
+  text-wrap: balance;
+  font-size: clamp(17px, 1.4vw, 20px);
+  letter-spacing: -.005em;
+  line-height: 1.45;
+  max-width: 24em;
+  color: #223f62;
+}
+.welcome-window .hero h1 i { color: #ec7500; }
+.dark .welcome-window .hero h1 { color: #fff; text-shadow: 1px 3px 4px #071442b0, 0 0 20px #97bdff40; }
+.dark .welcome-window .hero-intro { color: #e5eeff; }
+.dark .welcome-window .hero h1 i { color: #ffac45; }
 .welcome-window .hero .computer { width: min(111%, 82vh); }
-.welcome-window .hero .greeting { font-size: clamp(17px,1.45vw,21px); }
+.welcome-window .hero .greeting {
+  font-size: clamp(18px, 1.72vw, 25px);
+  color: var(--link);
+  font-weight: bold;
+  line-height: 1.12;
+  letter-spacing: -.018em;
+  gap: 9px;
+}
 .welcome-window .hero-actions { margin-top: clamp(20px, 3.2vh, 32px); }
 .welcome-window .header-inner {
   width: 100%;
@@ -531,7 +544,7 @@ html:not(.js) :is(.view-switch,.project-card .round-arrow,.detail-header,.messag
   .welcome-window .hero-intro { font-size: 16px; line-height: 1.4; }
   .welcome-window .hero-actions { margin-top: 17px; gap: 10px; }
   .welcome-window .hero-actions .btn { min-height: 42px; padding-inline: 12px; font-size: 14px; gap: 7px; }
-  .welcome-window .hero .computer { width: min(107%, 365px); margin-top: 12px; }
+  .welcome-window .hero .computer { width: min(107%, 365px, calc(103svh - 560px)); margin-top: 12px; }
   .welcome-stage { padding-block: 21px 16px; }
   .welcome-window .header-inner { min-height: 42px; padding: 0 8px; }
   .welcome-window .nav-contact { font-size: 14px; }
@@ -557,8 +570,33 @@ html:not(.js) :is(.view-switch,.project-card .round-arrow,.detail-header,.messag
 @media (max-width: 720px) and (max-height: 830px) {
   .welcome-stage { padding-block: 14px 10px; }
   .welcome-window .hero { padding-block: 14px 4px; }
-  .welcome-window .hero h1 { font-size: min(16vw, 8.5vh); margin-block: 5px 10px; }
+  .welcome-window .hero h1 { font-size: min(16vw, 8.3vh); margin-block: 5px 10px; }
   .welcome-window .hero-actions { margin-top: 12px; }
-  .welcome-window .hero .computer { width: min(104%, clamp(170px, calc(103svh - 471px), 365px)); margin-top: 5px; }
+  .welcome-window .hero .computer { width: min(104%, clamp(167px, calc(103svh - 475px), 365px)); margin-top: 5px; }
   .welcome-window .hero-intro { font-size: 15px; }
+}
+
+/* Luna scroll tracks on pointer devices, native touch scrolling on phones. */
+@media (pointer: fine) {
+  @supports selector(::-webkit-scrollbar) {
+    .xp :is(.xp-pane,.detail-main) { scrollbar-color: auto; }
+    .xp :is(.xp-pane,.detail-main)::-webkit-scrollbar { width: 17px; }
+    .xp :is(.xp-pane,.detail-main)::-webkit-scrollbar-track {
+      border-inline: 1px solid var(--shadow-edge);
+      background: linear-gradient(90deg, var(--chrome), var(--panel));
+    }
+    .xp :is(.xp-pane,.detail-main)::-webkit-scrollbar-thumb {
+      min-height: 36px;
+      border-radius: 4px;
+      background:
+        repeating-linear-gradient(#7193c7 0 1px, #eef5ff 1px 2px, transparent 2px 3px) center / 8px 11px no-repeat,
+        linear-gradient(90deg, #d0e0fc, #a2bce9);
+      border: 1px solid #fff;
+      box-shadow: inset 1px 1px 1px #e0eeff, inset -1px -1px 1px #6b8dc3;
+    }
+    .xp :is(.xp-pane,.detail-main)::-webkit-scrollbar-thumb:hover {
+      background-color: #9dcaff;
+      box-shadow: inset 0 0 4px 2px #77a6f1;
+    }
+  }
 }

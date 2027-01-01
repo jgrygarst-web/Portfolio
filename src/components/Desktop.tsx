@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState, type MouseEvent, type ReactNo
 import type { Locale } from "@/content/types";
 import { AppWindow, type App, type AppId, type Controls } from "./AppWindow";
 import { DesktopIcon } from "./DesktopIcon";
+import { DisplayIcon, DisplaySettings } from "./DisplaySettings";
 import { LocalTime } from "./LocalTime";
 import { ThemeToggle } from "./ThemeToggle";
 import { useDesktopScroll } from "./useDesktopScroll";
@@ -125,7 +126,12 @@ export function Desktop({
 
   useEffect(() => {
     function onKey(event: KeyboardEvent) {
-      if (event.key !== "Escape" || document.querySelector("dialog[open]")) return;
+      if (
+        event.key !== "Escape" ||
+        document.querySelector("dialog[open]") ||
+        document.getElementById("display-properties")?.offsetWidth
+      )
+        return;
       if (menu) {
         setMenu(null);
         (menu === "welcome-panel" ? welcomeStart : start).current?.focus();
@@ -246,6 +252,15 @@ export function Desktop({
               <ThemeToggle label={labels.theme} />
             </>
           )}
+          <button
+            className="display-toggle"
+            type="button"
+            aria-label={labels.screen.title}
+            title={labels.screen.title}
+            popoverTarget="display-properties"
+          >
+            <DisplayIcon />
+          </button>
           <LocalTime title={labels.time} />
           <button
             type="button"
@@ -276,6 +291,7 @@ export function Desktop({
           </clipPath>
         </defs>
       </svg>
+      <DisplaySettings labels={labels.screen} close={labels.close} />
       <div className="intro" ref={intro} onClickCapture={navigate}>
         <div className="welcome-glass">
           <div className="welcome-stage">

@@ -23,6 +23,7 @@ npm start
 ## Co web umí
 
 - Posunem dolů nebo kliknutím na počítač se otevře interaktivní plocha. Při zapnutém omezení pohybu systém přeskočí animaci přiblížení.
+- Barevná ikonka monitoru u hodin otevře nastavení obrazu. Posuvník ovládá rozmazání a zaškrtávací políčko zapíná řádkování CRT. Volby zůstanou v prohlížeči i po změně jazyka. Při zapnutém vysokém kontrastu se efekty vypnou.
 - Ikony a nabídka Start otevírají okna. Dvojklik na titulkovou lištu přepíná velikost okna, tažením lze okno přesouvat. Na telefonu se okna otevírají přes celou plochu.
 - Escape postupně zavře detail, nabídku nebo aktivní okno. Na prázdné ploše vrátí návštěvníka na úvod.
 - Přímé odkazy `/#desktop`, `/#about`, `/#projects`, `/#client-web`, `/#competitions`, `/#skills` a `/#contact` fungují i na anglické cestě `/en`.
@@ -97,7 +98,7 @@ na Credly tedy stačí spustit tento příkaz a commitnout změny.
 - `src/components/Portfolio.tsx` sestavuje obsah jednotlivých aplikací.
 - `Desktop.tsx`, `AppWindow.tsx` a `DesktopIcon.tsx` řeší ovládání plochy, okna a ikony.
 - `useDesktopScroll.ts` a `HeroArt.tsx` používají společné souřadnice obrazovky. Při výměně renderu `public/images/jg-01.webp` je potřeba upravit také střed transformace v `desktop.css` a umístění řádků displeje v `globals.css`.
-- `src/app/desktop.css` obsahuje styly plochy a CRT obrazovky. Obsah oken stylují `projects.css` a `profile.css`.
+- `src/app/desktop.css` obsahuje styly plochy. Efekt obrazovky a nastavení obrazu najdeš v `src/app/crt.css` a `DisplaySettings.tsx`. Obsah oken stylují `projects.css` a `profile.css`.
 - `public/images/` obsahuje vlastní tapetu `meadow.webp`, fotografie, rendery a screenshoty projektů.
 
 ## Poznámky

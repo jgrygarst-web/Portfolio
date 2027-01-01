@@ -390,6 +390,12 @@ export const en: Content = {
   },
   about: "About me",
   desktop: {
+    screen: {
+      title: "Display properties",
+      softness: "Screen blur",
+      lines: "CRT scanlines",
+      reset: "Restore defaults",
+    },
     title: "Desktop",
     start: "Start",
     home: "Back to intro",

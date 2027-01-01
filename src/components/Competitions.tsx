@@ -1,20 +1,26 @@
 import Image from "next/image";
 import type { Content } from "@/content/types";
 import { ArrowUpRight } from "./icons";
-import { PixelIcon } from "./PixelIcon";
+import { DesktopIcon } from "./DesktopIcon";
 
 export function Competitions({ c }: { c: Content }) {
   const { highlight: win, competitions } = c;
   const [hackathon, ...other] = competitions.items;
   return (
-    <section className="app-content" id="competitions" aria-labelledby="competitions-title">
-      <h2 id="competitions-title">
-        <PixelIcon name="trophy" />
-        {competitions.title}
-      </h2>
+    <section className="app-content profile-page" id="competitions" aria-labelledby="competitions-title">
+      <header className="profile-header">
+        <DesktopIcon name="competitions" />
+        <div>
+          <h2 id="competitions-title">{competitions.title}</h2>
+          <p>{competitions.lead}</p>
+        </div>
+      </header>
       <div id="record">
         <article className="win" id="highlight">
-          <Image src={win.image} alt={win.imageAlt} width={1280} height={800} unoptimized />
+          <figure>
+            <Image src={win.image} alt={win.imageAlt} width={1280} height={800} unoptimized />
+            <figcaption>{win.photoCaption}</figcaption>
+          </figure>
           <div>
             <p className="eyebrow">{win.kicker}</p>
             <h3>{win.title}</h3>

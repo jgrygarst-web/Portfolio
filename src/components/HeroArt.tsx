@@ -27,15 +27,20 @@ export function HeroArt({ label }: { label: string }) {
           <g transform="matrix(1 .178 0 1.035 469 326)" fill="#fff">
             <Face />
           </g>
-          <path
-            className="sparkle"
-            d="M186 159h13v30h14v13h26v13h-26v13h-14v30h-13v-30h-14v-13h-26v-13h26v-13h14Z"
-          />
-          <path d="M122 249h10v17h16v10h-16v17h-10v-17h-16v-10h16Z" />
-          <path
-            className="sparkle"
-            d="M868 364h12v24h12v12h23v12h-23v12h-12v24h-12v-24h-12v-12h-23v-12h23v-12h12Z"
-          />
+          <defs>
+            <path id="glint" d="M0-51C3-12 8-5 46 0 8 4 4 9 0 51-4 9-8 4-46 0-8-5-3-12 0-51Z" />
+          </defs>
+          <g className="glints">
+            <g transform="translate(178 197)">
+              <use href="#glint" className="sparkle" />
+            </g>
+            <g transform="translate(116 263) scale(.43)">
+              <use href="#glint" className="sparkle" />
+            </g>
+            <g transform="translate(881 395) scale(.81)">
+              <use href="#glint" className="sparkle" />
+            </g>
+          </g>
         </svg>
       </span>
     </a>

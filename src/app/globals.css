@@ -2,15 +2,18 @@
 @import "./projects.css";
 @import "./profile.css";
 @import "./desktop.css";
+@import "./crt.css";
 
 @custom-variant dark (&:where(.dark, .dark *));
 @theme inline {
-  --font-sans: var(--font-geist-sans), "Helvetica Neue", Arial, sans-serif;
-  --font-mono: var(--font-geist-mono), monospace;
+  --font-sans: var(--xp-type);
+  --font-mono: "Lucida Console", "Courier New", monospace;
   --color-muted: var(--muted);
 }
 
 :root {
+  --xp-type: Tahoma, Verdana, Arial, sans-serif;
+  --xp-heading: "Trebuchet MS", Arial, sans-serif;
   color-scheme: light;
   --paper: #f8f8f4;
   --surface: #fff;
@@ -53,7 +56,7 @@ body {
   color: var(--ink);
   font-size: 16px;
   line-height: 1.55;
-  letter-spacing: -.018em;
+  letter-spacing: 0;
 }
 
 ::selection { color: white; background: var(--action); }
@@ -70,8 +73,7 @@ h3 { font-size: clamp(1.65rem, 2.55vw, 2.6rem); letter-spacing: -.05em; }
 h4 { font-size: clamp(1.2rem, 1.55vw, 1.5rem); letter-spacing: -.038em; }
 .wrap { width: min(1200px, 100% - var(--gutter) * 2); margin-inline: auto; }
 .section-heading { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-bottom: clamp(25px, 2.35vw, 35px); }
-.section-heading h2 .pixel-icon, h2 .pixel-icon { color: var(--blue); width: .84em; height: .84em; }
-.eyebrow { font: 520 13px/1.5 var(--font-geist-mono), monospace; color: var(--blue); letter-spacing: .01em; }
+.eyebrow { font: 520 13px/1.5 "Lucida Console", "Courier New", monospace; color: var(--blue); letter-spacing: .01em; }
 .arrow-down { transform: rotate(90deg); }
 .arrow-back { transform: rotate(180deg); }
 .arrow-up { transform: rotate(-90deg); }
@@ -144,8 +146,8 @@ h4 { font-size: clamp(1.2rem, 1.55vw, 1.5rem); letter-spacing: -.038em; }
   padding-block: clamp(32px, 2.65vw, 44px) clamp(36px, 2.95vw, 50px);
 }
 
-.greeting { font-family: var(--font-geist-mono), monospace; color: var(--ink); font-size: clamp(19px, 1.6vw, 23px); font-weight: 510; letter-spacing: -.03em; display: flex; align-items: center; gap: 12px; }
-.greeting svg { color: var(--blue); transform: rotate(-10deg); transform-origin: 60% 88%; }
+.greeting { font-family: var(--xp-heading); color: var(--ink); font-size: clamp(19px, 1.6vw, 23px); font-weight: 510; letter-spacing: -.03em; display: flex; align-items: center; gap: 12px; }
+.greeting svg { filter: drop-shadow(0 1px 1px #23457240); transform-origin: 60% 88%; }
 .greeting:hover svg { animation: wave .65s ease-in-out; }
 @keyframes wave { 25%,75% { transform: rotate(12deg); } 50% { transform: rotate(-20deg); } }
 .hero h1 {
@@ -178,7 +180,7 @@ h4 { font-size: clamp(1.2rem, 1.55vw, 1.5rem); letter-spacing: -.038em; }
   position: absolute;
   z-index: -1;
   inset: -7% -2% -2%;
-  background: radial-gradient(circle, var(--dots) 1px, transparent 1.25px) center / 19px 19px;
+  background: radial-gradient(ellipse at 54% 46%, #fff8, #fff2 45%, transparent 68%);
   mask-image: radial-gradient(ellipse farthest-side, black 44%, transparent 98%);
   opacity: .7;
 }
@@ -202,6 +204,7 @@ h4 { font-size: clamp(1.2rem, 1.55vw, 1.5rem); letter-spacing: -.038em; }
 .expression { filter: blur(.8px) drop-shadow(0 0 8px #c5f3ff99); animation: boot .28s var(--ease); }
 .eyes { transform-origin: center; transform-box: fill-box; animation: blink 6.4s infinite; }
 
+.glints { fill: #fff; filter: drop-shadow(0 0 4px #275fdc) drop-shadow(0 0 8px #57afff); }
 .sparkle { transform-origin: center; transform-box: fill-box; transition: transform .48s var(--ease); }
 .computer:hover .sparkle { transform: scale(1.15) rotate(90deg); }
 
@@ -264,10 +267,9 @@ h4 { font-size: clamp(1.2rem, 1.55vw, 1.5rem); letter-spacing: -.038em; }
   .greeting { font-size: 18px; gap: 10px; }
   .greeting svg { width: 24px; height: 24px; }
   .hero .computer { margin-top: 18px; width: min(107%, 450px); }
-  .computer::before { inset-inline: -1%; background-size: 14px 14px; }
+  .computer::before { inset-inline: -1%; }
   .section-heading { gap: 12px; }
   h2 { font-size: clamp(1.6rem, 6.55vw, 2.3rem); }
-  .section-heading h2 .pixel-icon, h2 .pixel-icon { width: .91em; height: .91em; }
 }
 
 @media (max-width: 375px) {

@@ -1,20 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
-import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { content, site } from "@/content/site";
-
-const sans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin", "latin-ext"],
-  display: "swap",
-});
-
-const mono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin", "latin-ext"],
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -64,10 +51,16 @@ export const viewport: Viewport = {
   colorScheme: "light dark",
 };
 
-/**
- * Nastaví režim ještě před prvním vykreslením, aby stránka neblikla bíle.
- */
-const themeScript = `document.documentElement.classList.add("js");try{var s=localStorage.getItem("theme");var d=s?s==="dark":window.matchMedia("(prefers-color-scheme: dark)").matches;document.documentElement.classList.toggle("dark",d)}catch(e){}`;
+// Apply the saved display settings before first paint, including on a language switch.
+const themeScript = `const root=document.documentElement;
+root.classList.add("js");
+try {
+  const theme=localStorage.getItem("theme");
+  root.classList.toggle("dark",theme ? theme==="dark" : matchMedia("(prefers-color-scheme: dark)").matches);
+  const crt=localStorage.getItem("crt-softness");
+  if(crt!==null && +crt>=0 && +crt<=100) root.style.setProperty("--softness",String(+crt));
+  root.classList.toggle("no-lines",localStorage.getItem("crt-scanlines")==="off");
+} catch {}`;
 
 const personJsonLd = {
   "@context": "https://schema.org",
@@ -98,11 +91,7 @@ const personJsonLd = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html
-      lang="cs"
-      suppressHydrationWarning
-      className={`${sans.variable} ${mono.variable}`}
-    >
+    <html lang="cs" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>

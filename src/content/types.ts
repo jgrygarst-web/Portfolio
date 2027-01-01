@@ -170,6 +170,12 @@ export type Content = {
   };
   about: string;
   desktop: {
+    screen: {
+      title: string;
+      softness: string;
+      lines: string;
+      reset: string;
+    };
     title: string;
     start: string;
     home: string;
