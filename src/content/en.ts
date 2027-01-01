@@ -2,21 +2,25 @@ import type { Content } from "./types";
 
 export const en: Content = {
   nav: [
+    { label: "Home", href: "#top" },
     { label: "Projects", href: "#projects" },
-    { label: "Client Webs", href: "#client-web" },
-    { label: "Competitions", href: "#competitions" },
+    { label: "Client sites", href: "#client-web" },
+    { label: "Awards", href: "#competitions" },
+    { label: "About", href: "#about" },
     { label: "Experience", href: "#experience" },
     { label: "Skills", href: "#skills" },
     { label: "Certifications", href: "#certifications" },
     { label: "Contact", href: "#contact" },
   ],
   hero: {
-    greeting: "Hi, I'm",
-    role: "IT Student · Developer & CAD Draughtsman · Ostrava, Czechia",
-    bio: "I build web, VR and AI applications, draft technical CAD documentation, and run my own enterprise homelab infrastructure. Most of what I know comes from building things from scratch.",
-    ctaProjects: "Projects",
-    ctaContact: "Get in touch",
-    trustSecondary: "Samsung Solve for Tomorrow · TOP 30 (SKAPLAR)",
+    greeting: "Hi, I’m",
+    intro: "IT student, developer and CAD designer from Ostrava, Czechia. I build websites, VR apps and AI tools.",
+    role: "IT student at SPŠEI Ostrava",
+    bio: "Most of what I know comes from trying to build things from scratch. I develop websites and VR apps, create technical drawings in CAD and run my own server at home. It handles video rendering for NoPrez, among other things.",
+    ctaProjects: "My projects",
+    ctaContact: "Contact",
+    open: "Open desktop",
+    scroll: "Scroll to desktop",
     metrics: [
       {
         value: "2× 1st Place",
@@ -30,7 +34,7 @@ export const en: Content = {
       },
       {
         value: "10+",
-        label: "Live Webs & Apps",
+        label: "Live websites & apps",
         detail: "VR coach, 3D planner, booking systems & games",
       },
       {
@@ -42,7 +46,7 @@ export const en: Content = {
   },
   highlight: {
     kicker: "AT&T Hackathon Junior 2026 · Brno · Team AYA",
-    title: "Two first places and CZK\u00A025,000 in 24 hours",
+    title: "Two first places in 24 hours",
     text: "With team AYA we built NoPrez in a single day — a Unity VR application for Meta Quest that analyses the speaker's gestures, voice and delivery and gives live feedback in front of a virtual audience. The jury awarded it both Overall Winner and Best Idea. Since the hackathon, I have expanded it into a full web and VR platform at noprez.com.",
     tags: ["Unity 6", "Meta Quest 2/3", "Cloudflare Workers & D1", "AI Analysis", "CZK 25,000"],
     image: "/images/hackathon-winner.jpg",
@@ -53,7 +57,7 @@ export const en: Content = {
     ctaHref: "https://noprez.com",
   },
   competitions: {
-    title: "Competitions & Awards",
+    title: "Competitions and awards",
     lead: "Hackathons and innovation challenges where my projects went in front of juries and live users.",
     projectLabel: "Project",
     items: [
@@ -107,15 +111,18 @@ export const en: Content = {
     ],
   },
   projects: {
-    title: "Selected Projects",
-    lead: "Live apps, competition winners, 3D worlds and custom tools taken from concept to deployment.",
+    title: "Selected projects",
+    grid: "Grid",
+    list: "List",
+    detail: "Project details",
+    more: "More projects",
     items: [
       {
         title: "NoPrez",
-        tagline: "VR public-speaking coach & AI portal",
+        tagline: "VR presentation practice with an AI coach",
         badge: "AT&T Hackathon · 2× 1st Place",
         description:
-          "What started as a 24-hour hackathon winner grew into a full platform: a Unity 6 VR app for Meta Quest 2/3 (5 virtual halls, hand-tracking, Stage HUD, Q&A and 3rd-person recording) paired with a Cloudflare Workers & D1 web portal, MediaPipe 3D avatar, AI coaching reports and a self-hosted encrypted S3 render pipeline.",
+          "At the AT&T hackathon, I worked with Team AYA to build the winning prototype in 24 hours. Today, you can rehearse in five virtual venues, take questions from the audience and watch your talk from a spectator’s perspective. The Unity 6 app for Meta Quest 2 and 3 tracks your hands and displays a Stage HUD as you speak.\n\nOn the web, you can review your 3D avatar and get AI feedback on your voice, gestures and delivery. I use MediaPipe to animate the avatar and Cloudflare Workers and D1 to run the portal. I render recordings on my own server with encrypted S3 storage.",
         tags: ["Unity 6", "Meta Quest", "Cloudflare Workers & D1", "MediaPipe", "AI Coach", "RustFS S3"],
         icon: "vr",
         image: "/images/noprez-web.jpg",
@@ -127,10 +134,10 @@ export const en: Content = {
       },
       {
         title: "SKAPLAR",
-        tagline: "Screen-free modular smart wristband",
+        tagline: "A modular smart band without a screen",
         badge: "Samsung Solve for Tomorrow · TOP 30",
         description:
-          "A wearable the size of a hair tie built from swappable snap-on modules. Instead of a smartwatch full of notifications and subscriptions, you pick only the data you care about: heart rate, GPS, gestures, sleep phases, UV or contactless payments over BLE and NFC — backed by custom Blender product renders and an interactive web studio.",
+          "With Team Atama, I designed a wristband the size of a hair tie. It has no notifications or subscription fees. You snap in just the modules you want. The design includes options for heart rate, sleep stages, UV exposure, GPS, gesture recognition and contactless payments. It uses BLE and NFC.\n\nI created the product renders in Blender. You can try different combinations of modules in the web configurator.",
         tags: ["Modular Design", "BLE / NFC", "Blender 3D", "Next.js", "Open Source"],
         icon: "band",
         image: "/images/skaplar-terracotta.jpg",
@@ -142,10 +149,10 @@ export const en: Content = {
       },
       {
         title: "MAXXI-THERM · Web & AI DWG",
-        tagline: "HVAC office redesign & AI CAD converter",
+        tagline: "Engineering website and AI CAD converter",
         badge: "CAD Automation & Web",
         description:
-          "Architectural web redesign and identity for an Ostrava HVAC/MEP engineering firm paired with a custom internal AI converter: turns native vector CAD PDFs in under a second (with Czech CID font repair and associative ISO-25 dimensions) as well as scanned on-site sketches calibrated 1:1 into production .dwg and ZWCAD scripts.",
+          "I designed a new website and logo for a building services engineering firm in Ostrava. I also built an internal AI tool that turns drawings and sketches into DWG files and ZWCAD scripts.\n\nIt converts a vector PDF in under a second, correcting Czech characters in CID fonts and adding associative dimensions in the ISO-25 style. For scans of hand-drawn site sketches, it supports calibration to full scale.",
         tags: ["Next.js", "Python AI", "ZWCAD / DWG", "OCR & Apple Vision", "HVAC / MEP"],
         icon: "cad",
         image: "/images/maxxitherm.jpg",
@@ -156,10 +163,10 @@ export const en: Content = {
       },
       {
         title: "Vanto Studio",
-        tagline: "Custom website & in-house booking platform",
+        tagline: "Barbershop website and booking system",
         badge: "Full-stack & Booking",
         description:
-          "Bespoke website for a private Ostrava barbershop engineered with a custom booking and administration platform — Google OAuth authentication, role-based staff scheduling, database storage and automated booking confirmation and cancellation emails.",
+          "I built a website with a custom booking system and database for a private barbershop in Ostrava. Users sign in with Google OAuth. Staff roles determine who can manage appointments and barbers in the admin panel. The system automatically emails customers when a booking is confirmed or cancelled.",
         tags: ["Next.js", "TypeScript", "Google OAuth", "Admin & DB", "Email Automation"],
         icon: "web",
         image: "/images/vanto-studio.jpg",
@@ -170,10 +177,10 @@ export const en: Content = {
       },
       {
         title: "KREATIV STUDIO · IKEA 3D/VR",
-        tagline: "Interactive 3D & Quest VR interior planner",
+        tagline: "3D and VR interior planner",
         badge: "3D Configurator & WebVR",
         description:
-          "Browser-based 3D apartment and room planner featuring live IKEA catalogue search, AI photo-to-3D furniture generation, 2D floorplan and dollhouse views, and 1:1 scale virtual reality walkthroughs for Meta Quest.",
+          "You can furnish a single room or an entire flat in your browser. Search the IKEA catalogue or use AI to turn a photo of your furniture into a 3D model. Switch between a 2D floor plan and a 3D dollhouse view, then put on a Meta Quest headset to walk through the space at full scale.",
         tags: ["TypeScript", "Next.js", "Three.js / WebGL", "Quest VR", "AI Photo-to-3D"],
         icon: "cube",
         image: "/images/vr-ikea.jpg",
@@ -185,10 +192,10 @@ export const en: Content = {
       },
       {
         title: "Delivery Syndicate",
-        tagline: "3D multiplayer parkour & economy browser game",
+        tagline: "Multiplayer parkour in the browser",
         badge: "Multiplayer 3D Game",
         description:
-          "Full 3D multiplayer parkour and live-economy game running straight in the browser with zero external 3D models. Features three vertical city districts, Rapier3D physics, an authoritative 20 Hz Node.js WebSocket server, contracts, syndicates and procedural WebAudio.",
+          "Players jump across rooftops in three multi-level districts, take on contracts, form syndicates and compete on the leaderboards. The game has its own economy, and I built the entire 3D world without external models.\n\nRapier3D handles the physics. I generate sound in real time with the Web Audio API. An authoritative Node.js server updates the game state 20 times a second and communicates with players over WebSocket.",
         tags: ["Three.js", "Rapier3D", "Node.js WebSockets", "WebAudio", "TypeScript"],
         icon: "game",
         image: "/images/delivery-syndicate.jpg",
@@ -196,9 +203,9 @@ export const en: Content = {
       },
     ],
     clientStudio: {
-      kicker: "Ostrava Client Webs & Live Prototypes",
-      title: "Deployed local business websites & design concepts",
-      lead: "Live web builds and tailored concepts for local businesses in Ostrava — from booking integrations (Altegio, Bookio, Reservio) to interactive savings calculators.",
+      kicker: "Ostrava Client Sites & Live Prototypes",
+      title: "Client sites and concepts",
+      lead: "Websites and working prototypes for businesses in Ostrava. Some connect price lists to booking systems, others help visitors estimate their savings.",
       visitLabel: "Open site",
       featured: [
         {
@@ -255,27 +262,27 @@ export const en: Content = {
       {
         label: "Infrastructure & Hardware",
         title: "37U Server Rack, Proxmox Homelab & Custom PCs",
-        tagline: "Private cloud, ZFS RAID 1 storage & desktop builds",
+        tagline: "Private cloud and custom desktop PCs",
         description:
-          "Self-engineered home infrastructure inside a 37U industrial rack running a dual-Xeon server (24 threads, 78 GB RAM) with Proxmox VE 9, ZFS Mirror RAID 1, isolated Ubuntu VMs, AES-256 encrypted RustFS S3 storage (with S3 Multipart and HTTP 206 video seeking for NoPrez), Coolify, Pelican Panel, Tailscale VPN and Cloudflare Tunnel — alongside custom desktop PC builds, cooling tuning and diagnostics.",
+          "At home I run a dual-Xeon server with 24 threads and 78 GB of RAM in a 37U industrial rack. I use Proxmox VE 9 to run isolated Ubuntu VMs and ZFS to mirror the drives (RAID 1). I also use Coolify, Pelican Panel, Tailscale VPN and Cloudflare Tunnel.\n\nFor NoPrez, I set up RustFS with an S3 interface and AES-256 encryption. It supports S3 multipart uploads and lets viewers skip to any point in a video using HTTP 206 responses. I also build and troubleshoot desktop PCs and tune their cooling.",
         tags: ["Proxmox VE 9", "ZFS Mirror", "RustFS S3 (AES-256)", "Coolify", "Cloudflare Tunnel", "Tailscale", "PC Hardware"],
         icon: "server",
       },
       {
         label: "Web & AI",
         title: "AI Chatbot & E-commerce",
-        tagline: "A custom AI assistant connected to a shop",
+        tagline: "AI assistant for online shoppers",
         description:
-          "A web application connecting a custom AI chatbot with e-commerce catalogue features and automated customer communication over REST APIs.",
+          "I built a web app that connects my AI chatbot to an online shop and its product catalogue through a REST API. The chatbot uses the catalogue to answer customers’ product questions automatically.",
         tags: ["JavaScript", "AI Chatbot", "E-commerce", "REST API"],
         icon: "chat",
       },
       {
         label: "3D & Visualisation",
         title: "3D Graphics & Visualisation in Blender",
-        tagline: "Models, materials and photorealistic renders",
+        tagline: "Product renders and original 3D scenes",
         description:
-          "Custom 3D models, scenes and product visualisations in Blender – from geometry and procedural materials through studio lighting to final renders for SKAPLAR and standalone scenes.",
+          "In Blender, I model products, create materials and set up studio lighting. That’s how I made the photorealistic renders of the SKAPLAR wristband. I use the same process for my own 3D scenes.",
         tags: ["Blender", "3D Modelling", "Materials", "Rendering"],
         icon: "cube",
       },
@@ -309,7 +316,7 @@ export const en: Content = {
   },
   skills: {
     title: "Skills",
-    lead: "Tools and technologies I have actually built products and operated infrastructure with.",
+    lead: "Tools and technologies I use to build and run my projects.",
     items: [
       {
         title: "Programming languages",
@@ -381,10 +388,16 @@ export const en: Content = {
     elsewhereLabel: "Elsewhere",
     note: "Portfolio 2026 · Ostrava",
   },
-  gallery: {
-    recordTitle: "Track record",
-    recordLead: "Competitions, experience, certifications and education in one place.",
-    hardwareLabel: "Infrastructure & Hardware",
+  about: "About me",
+  desktop: {
+    title: "Desktop",
+    start: "Start",
+    home: "Back to intro",
+    minimize: "Minimize",
+    maximize: "Maximize",
+    restore: "Restore",
+    show: "Show desktop",
+    time: "Local time in Ostrava",
   },
   logoCloud: {
     caption: "Tools I actually build with",
@@ -394,7 +407,9 @@ export const en: Content = {
     language: "Language",
     skip: "Skip to content",
     nav: "Navigation",
-    portfolio: "Portfolio 2026 · Ostrava",
+    close: "Close",
+    next: "Next photo",
+    previous: "Previous photo",
     metricsLabel: "Key highlights",
   },
 };

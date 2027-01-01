@@ -1,10 +1,15 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { site } from "@/content/site";
 import type { Content } from "@/content/types";
 
-export function MessageForm({ c }: { c: Content }) {
+export function MessageForm({
+  contact,
+  emailAddress,
+}: {
+  contact: Content["contact"];
+  emailAddress: string;
+}) {
   const [opening, setOpening] = useState(false);
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -13,9 +18,9 @@ export function MessageForm({ c }: { c: Content }) {
     const name = String(form.get("name") ?? "").trim();
     const email = String(form.get("email") ?? "").trim();
     const message = String(form.get("message") ?? "").trim();
-    const subject = `Portfolio: ${name || "nová zpráva"}`;
+    const subject = `Portfolio: ${name || contact.formTitle}`;
     const body = `${message}\n\n${name}\n${email}`;
-    window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    window.location.href = `mailto:${emailAddress}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     setOpening(true);
     window.setTimeout(() => setOpening(false), 2800);
   }
@@ -23,28 +28,40 @@ export function MessageForm({ c }: { c: Content }) {
   return (
     <form className="message-form" onSubmit={handleSubmit}>
       <div className="message-form__intro">
-        <h3>{c.contact.formTitle}</h3>
-        <p>{c.contact.formLead}</p>
+        <h3>{contact.formTitle}</h3>
+        <p>{contact.formLead}</p>
       </div>
       <div className="message-form__fields">
         <label>
-          <span>{c.contact.formName}</span>
-          <input name="name" type="text" autoComplete="name" required placeholder={c.contact.formNamePlaceholder} />
+          <span>{contact.formName}</span>
+          <input
+            name="name"
+            type="text"
+            autoComplete="name"
+            required
+            placeholder={contact.formNamePlaceholder}
+          />
         </label>
         <label>
-          <span>{c.contact.formEmail}</span>
-          <input name="email" type="email" autoComplete="email" required placeholder={c.contact.formEmailPlaceholder} />
+          <span>{contact.formEmail}</span>
+          <input
+            name="email"
+            type="email"
+            autoComplete="email"
+            required
+            placeholder={contact.formEmailPlaceholder}
+          />
         </label>
         <label className="message-form__message">
-          <span>{c.contact.formMessage}</span>
-          <textarea name="message" rows={4} required placeholder={c.contact.formMessagePlaceholder} />
+          <span>{contact.formMessage}</span>
+          <textarea name="message" rows={4} required placeholder={contact.formMessagePlaceholder} />
         </label>
         <div className="message-form__submit">
-          <button className="btn btn-primary" type="submit">
-            {opening ? c.contact.formOpening : c.contact.formSubmit}
+          <button className="btn btn-blue" type="submit">
+            {opening ? contact.formOpening : contact.formSubmit}
           </button>
           <p className="message-form__note" aria-live="polite">
-            {c.contact.formNote}
+            {contact.formNote}
           </p>
         </div>
       </div>

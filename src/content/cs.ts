@@ -2,9 +2,11 @@ import type { Content } from "./types";
 
 export const cs: Content = {
   nav: [
+    { label: "Úvod", href: "#top" },
     { label: "Projekty", href: "#projects" },
     { label: "Klientské weby", href: "#client-web" },
-    { label: "Soutěže", href: "#competitions" },
+    { label: "Úspěchy", href: "#competitions" },
+    { label: "O mně", href: "#about" },
     { label: "Praxe", href: "#experience" },
     { label: "Dovednosti", href: "#skills" },
     { label: "Certifikace", href: "#certifications" },
@@ -12,11 +14,13 @@ export const cs: Content = {
   ],
   hero: {
     greeting: "Ahoj, jsem",
-    role: "Student informačních technologií · Vývojář & CAD projektant · Ostrava",
-    bio: "Stavím webové, VR a AI aplikace, navrhuji technické výkresy v CADu a doma provozuji vlastní serverovou infrastrukturu. Většinu věcí se učím tím, že je zkusím postavit od nuly.",
-    ctaProjects: "Projekty",
-    ctaContact: "Napsat",
-    trustSecondary: "Samsung Solve for Tomorrow · TOP 30 (SKAPLAR)",
+    intro: "Student IT, vývojář a CAD projektant z\u00A0Ostravy. Tvořím weby, VR aplikace a\u00A0nástroje s\u00A0AI.",
+    role: "Student IT na SPŠEI Ostrava",
+    bio: "Většinu věcí se učím tím, že je zkusím postavit od nuly. Vyvíjím weby a VR aplikace, v CADu navrhuji technické výkresy a doma provozuji vlastní server. Na něm mimo jiné běží zpracování záznamů pro NoPrez.",
+    ctaProjects: "Moje projekty",
+    ctaContact: "Kontakt",
+    open: "Otevřít plochu",
+    scroll: "Scrolluj na plochu",
     metrics: [
       {
         value: "2× 1. místo",
@@ -42,7 +46,7 @@ export const cs: Content = {
   },
   highlight: {
     kicker: "AT&T Hackathon Junior 2026 · Brno · Tým AYA",
-    title: "Dvě první místa a 25\u00A0000\u00A0Kč za 24 hodin",
+    title: "Dvě první místa za 24 hodin",
     text: "S týmem AYA jsme za jediný den postavili NoPrez — VR aplikaci v Unity pro Meta Quest, která analyzuje gesta, hlas a projev řečníka a dává mu okamžitou zpětnou vazbu před virtuálním publikem. Porota ji ocenila jako celkového vítěze i nejlepší nápad. Od té doby projekt rozvíjím dál jako plnou webovou i VR platformu na noprez.com.",
     tags: ["Unity 6", "Meta Quest 2/3", "Cloudflare Workers & D1", "AI analýza", "25 000 Kč"],
     image: "/images/hackathon-winner.jpg",
@@ -64,7 +68,7 @@ export const cs: Content = {
         project: "NoPrez",
         description:
           "Za 24 hodin jsme navrhli a naprogramovali VR trenažér pro veřejné vystupování v Unity pro Meta Quest s analýzou hlasu, gest a projevu před virtuálním publikem.",
-        result: "2× 1. místo: Celkový vítěz a Nejlepší nápad (25 000 Kč)",
+        result: "2× 1. místo · Celkový vítěz a Nejlepší nápad (25 000 Kč)",
         href: "https://noprez.com",
         linkLabel: "noprez.com",
       },
@@ -108,14 +112,17 @@ export const cs: Content = {
   },
   projects: {
     title: "Vybrané projekty",
-    lead: "Živé aplikace, soutěže, 3D světy a vlastní nástroje postavené od prvního návrhu po nasazení.",
+    grid: "Mřížka",
+    list: "Seznam",
+    detail: "Detail projektu",
+    more: "Další projekty",
     items: [
       {
         title: "NoPrez",
-        tagline: "VR kouč pro veřejné vystupování & AI portál",
+        tagline: "Trénink prezentací ve VR s AI koučem",
         badge: "AT&T Hackathon · 2× 1. místo",
         description:
-          "Z 24hodinového vítězného prototypu vyrostla kompletní platforma: VR aplikace v Unity 6 pro Meta Quest 2/3 (5 virtuálních sálů, hand-tracking, Stage HUD, Q&A a 3rd-person záznam) propojená s webovým portálem na Cloudflare Workers & D1, 3D avatarem přes MediaPipe, AI rozborem a vlastním šifrovaným S3 render serverem.",
+          "S týmem AYA jsme za 24 hodin vytvořili vítězný prototyp na hackathonu AT&T. Dnes si v NoPrez můžete vyzkoušet projev v pěti virtuálních sálech, odpovídat na otázky publika a přehrát si záznam z pohledu diváka. Aplikace pro Meta Quest 2 a 3 běží v Unity 6, sleduje pohyb rukou a během projevu zobrazuje panel Stage HUD.\n\nNa webu si pak prohlédnete svého 3D avatara a AI rozbor hlasu, gest a přednesu. K animaci avatara používám MediaPipe. Portál běží na Cloudflare Workers a D1. Záznamy renderuji na vlastním serveru se šifrovaným úložištěm S3.",
         tags: ["Unity 6", "Meta Quest", "Cloudflare Workers & D1", "MediaPipe", "AI analýza", "RustFS S3"],
         icon: "vr",
         image: "/images/noprez-web.jpg",
@@ -130,7 +137,7 @@ export const cs: Content = {
         tagline: "Modulární chytrý náramek bez displeje",
         badge: "Samsung Solve for Tomorrow · TOP 30",
         description:
-          "Koncept náramku velikosti gumičky do vlasů, který si každý složí z vyměnitelných modulů. Místo chytrých hodinek plných notifikací a předplatného nabízí jen data, o která stojíte: tep, GPS, gesta, fáze spánku, UV záření nebo platby přes BLE a NFC. Doplněno o vlastní 3D produktové rendery v Blenderu a webový konfigurátor.",
+          "S týmem Atama jsme navrhli náramek velikosti gumičky do vlasů, bez notifikací a předplatného. Zacvaknete si do něj jen moduly, které chcete používat. Počítáme s měřením tepu, fází spánku a UV záření, s GPS, rozpoznáváním gest i bezkontaktními platbami. Návrh využívá BLE a NFC.\n\nV Blenderu jsem vytvořil produktové vizualizace. Ve webovém konfigurátoru si můžete vyzkoušet různé kombinace modulů.",
         tags: ["Modulární design", "BLE / NFC", "Blender 3D", "Next.js", "Open source"],
         icon: "band",
         image: "/images/skaplar-terracotta.jpg",
@@ -142,10 +149,10 @@ export const cs: Content = {
       },
       {
         title: "MAXXI-THERM · Web & AI DWG",
-        tagline: "TZB redesign a AI převodník výkresů do DWG",
+        tagline: "Firemní web a převod výkresů do DWG",
         badge: "CAD Automatizace & Web",
         description:
-          "Nový architektonický web a logo pro ostravskou projekční kancelář TZB, doplněný o vlastní interní AI nástroj: převádí nativní PDF výkresy pod sekundu (s opravou českých CID fontů a asociativním ISO-25 kótováním) i naskenované ruční náčrty ze stavby s kalibrací 1:1 přímo do produkčních .dwg a ZWCAD skriptů.",
+          "Pro ostravskou kancelář, která projektuje technická zařízení budov, jsem navrhl nový web a logo. Pro kolegy jsem také vyvinul interní AI nástroj, který z výkresů a skic vytváří soubory DWG a skripty pro ZWCAD.\n\nVektorový výkres v PDF převede za méně než sekundu. Přitom opraví české znaky v písmech CID a vytvoří asociativní kóty ve stylu ISO-25. U naskenovaných ručních náčrtů ze stavby umožňuje kalibraci do skutečného měřítka.",
         tags: ["Next.js", "Python AI", "ZWCAD / DWG", "OCR & Apple Vision", "TZB / HVAC"],
         icon: "cad",
         image: "/images/maxxitherm.jpg",
@@ -156,10 +163,10 @@ export const cs: Content = {
       },
       {
         title: "Vanto Studio",
-        tagline: "Web a vlastní rezervační & admin systém",
+        tagline: "Web a rezervace pro barbershop",
         badge: "Full-stack & Rezervace",
         description:
-          "Kompletní zakázkový web pro privátní ostravský barbershop včetně vlastního rezervačního systému na míru — přihlašování přes Google OAuth, role-based administrace termínů a barberů, vlastní databáze i automatizované potvrzovací a storno e-maily.",
+          "Pro soukromý barbershop v Ostravě jsem vytvořil web s vlastním rezervačním systémem a databází. Přihlášení funguje přes Google OAuth. V administraci se práva ke správě termínů a barberů řídí rolí uživatele. Při potvrzení nebo zrušení rezervace systém automaticky pošle zákazníkovi e-mail.",
         tags: ["Next.js", "TypeScript", "Google OAuth", "Admin & DB", "E-mail automatizace"],
         icon: "web",
         image: "/images/vanto-studio.jpg",
@@ -170,10 +177,10 @@ export const cs: Content = {
       },
       {
         title: "KREATIV STUDIO · IKEA 3D/VR",
-        tagline: "Interaktivní 3D a Quest VR plánovač interiérů",
+        tagline: "Plánovač interiérů ve 3D a VR",
         badge: "3D Konfigurátor & WebVR",
         description:
-          "Webový konfigurátor místností a bytů v reálném 3D prostoru s vyhledáváním v katalogu IKEA, AI převodem fotografie nábytku do 3D modelu, přepínáním mezi 2D půdorysem, dollhouse řezem a 1:1 procházkou ve virtuální realitě pro Meta Quest.",
+          "V prohlížeči si můžete zařídit jednu místnost i celý byt. Nábytek vyhledáte v katalogu IKEA nebo z jeho fotky necháte AI vytvořit 3D model. Při návrhu můžete přepínat mezi 2D půdorysem a otevřeným 3D modelem bytu. S headsetem Meta Quest si pak celý prostor projdete ve skutečném měřítku.",
         tags: ["TypeScript", "Next.js", "Three.js / WebGL", "Quest VR", "AI Photo-to-3D"],
         icon: "cube",
         image: "/images/vr-ikea.jpg",
@@ -185,10 +192,10 @@ export const cs: Content = {
       },
       {
         title: "Delivery Syndicate",
-        tagline: "3D multiplayer parkour a ekonomická hra",
+        tagline: "Parkour pro více hráčů v prohlížeči",
         badge: "Multiplayer 3D Hra",
         description:
-          "Plnohodnotná 3D parkourová hra běžící přímo v prohlížeči bez jediného externího 3D modelu. Obsahuje tři vertikální čtvrti, fyziku Rapier3D, autoritativní 20Hz Node.js WebSocket server, zakázky, syndikáty, žebříčky i procedurálně generovaný zvuk přes WebAudio.",
+          "Ve třech výškově členitých čtvrtích hráči skáčou po střechách, plní zakázky, sdružují se do syndikátů a soutěží o místa v žebříčku. Hra má vlastní ekonomiku a celý 3D svět jsem vytvořil bez externích modelů.\n\nFyziku počítá Rapier3D. Zvuk generuji za běhu přes Web Audio API. O stavu hry rozhoduje server v Node.js, který ho aktualizuje 20krát za sekundu a s hráči komunikuje přes WebSocket.",
         tags: ["Three.js", "Rapier3D", "Node.js WebSockets", "WebAudio", "TypeScript"],
         icon: "game",
         image: "/images/delivery-syndicate.jpg",
@@ -197,8 +204,8 @@ export const cs: Content = {
     ],
     clientStudio: {
       kicker: "Ostravské weby & návrhy na míru",
-      title: "Klientské weby v provozu a živé prototypy",
-      lead: "Další reálně nasazené weby a návrhy pro lokální firmy v Ostravě — od rezervačních integrací (Altegio, Bookio, Reservio) až po interaktivní kalkulačky.",
+      title: "Klientské weby a návrhy",
+      lead: "Weby a funkční prototypy pro firmy z Ostravy. Některé propojují ceník s rezervacemi, jiné pomáhají spočítat návratnost investice.",
       visitLabel: "Otevřít web",
       featured: [
         {
@@ -255,27 +262,27 @@ export const cs: Content = {
       {
         label: "Infrastruktura & Hardware",
         title: "37U Server Rack, Proxmox Homelab & PC sestavy",
-        tagline: "Vlastní privátní cloud, ZFS RAID 1 a stavba stolních PC",
+        tagline: "Vlastní cloud a stavba počítačů",
         description:
-          "Vlastní serverová infrastruktura ve 37U průmyslovém racku na dvouprocesorovém Xeonu (24 vláken, 78 GB RAM) s Proxmox VE 9, ZFS Mirror RAID 1, oddělenými Ubuntu VM, AES-256 šifrovaným S3 úložištěm RustFS (včetně S3 Multipart a HTTP 206 video streamingu pro NoPrez), Coolify, Pelican Panelem, Tailscale VPN a Cloudflare Tunnelem — vedle stavby, chlazení a diagnostiky stolních PC sestav.",
+          "Doma provozuji server se dvěma procesory Xeon, 24 vlákny a 78 GB RAM v průmyslovém racku 37U. V Proxmox VE 9 mám oddělené virtuální stroje s Ubuntu. Disky zrcadlím pomocí ZFS (RAID 1). Používám také Coolify, Pelican Panel, Tailscale VPN a Cloudflare Tunnel.\n\nPro NoPrez jsem zprovoznil úložiště RustFS s rozhraním S3 a šifrováním AES-256. Podporuje nahrávání po částech (S3 Multipart) i přehrávání videa od zvoleného místa přes HTTP 206. Kromě serverů stavím a diagnostikuji stolní počítače a ladím jejich chlazení.",
         tags: ["Proxmox VE 9", "ZFS Mirror", "RustFS S3 (AES-256)", "Coolify", "Cloudflare Tunnel", "Tailscale", "PC Hardware"],
         icon: "server",
       },
       {
         label: "Web & AI",
         title: "AI Chatbot & E-commerce",
-        tagline: "AI asistent propojený s e-shopem",
+        tagline: "AI asistent pro zákazníky e-shopu",
         description:
-          "Webová aplikace, která spojuje vlastního AI chatbota s e-shopem, produktovým katalogem a automatizovanou komunikací se zákazníkem přes REST API.",
+          "Ve webové aplikaci jsem přes REST API propojil vlastního AI chatbota s e-shopem a jeho produktovým katalogem. Chatbot díky tomu dokáže automaticky odpovídat na dotazy zákazníků k produktům.",
         tags: ["JavaScript", "AI chatbot", "E-commerce", "REST API"],
         icon: "chat",
       },
       {
         label: "3D & Vizualizace",
         title: "3D grafika a vizualizace v Blenderu",
-        tagline: "Modely, materiály a fotorealistické rendery",
+        tagline: "Produktové rendery a vlastní 3D scény",
         description:
-          "Vlastní 3D modely, scény a produktové vizualizace v Blenderu – od modelování a materiálů přes studiové nasvícení až po finální rendery pro SKAPLAR i samostatné scény.",
+          "V Blenderu modeluji produkty, připravuji materiály a nastavuji studiové osvětlení. Tak vznikly fotorealistické rendery náramku SKAPLAR. Stejný postup používám i u vlastních 3D scén.",
         tags: ["Blender", "3D modelování", "Materiály", "Rendering"],
         icon: "cube",
       },
@@ -309,7 +316,7 @@ export const cs: Content = {
   },
   skills: {
     title: "Dovednosti",
-    lead: "Nástroje a technologie, se kterými jsem reálně stavěl projekty a provozoval systémy.",
+    lead: "Nástroje a technologie, které používám při vývoji a správě projektů.",
     items: [
       {
         title: "Programovací jazyky",
@@ -381,10 +388,16 @@ export const cs: Content = {
     elsewhereLabel: "Jinde na internetu",
     note: "Portfolio 2026 · Ostrava",
   },
-  gallery: {
-    recordTitle: "Dosavadní záznam",
-    recordLead: "Soutěže, praxe, certifikace a vzdělání v jednom přehledu.",
-    hardwareLabel: "Infrastruktura & Hardware",
+  about: "O mně",
+  desktop: {
+    title: "Plocha",
+    start: "Start",
+    home: "Zpět na úvod",
+    minimize: "Minimalizovat",
+    maximize: "Maximalizovat",
+    restore: "Obnovit",
+    show: "Zobrazit plochu",
+    time: "Čas v Ostravě",
   },
   logoCloud: {
     caption: "Nástroje, se kterými reálně stavím",
@@ -394,7 +407,9 @@ export const cs: Content = {
     language: "Jazyk",
     skip: "Přeskočit na obsah",
     nav: "Navigace",
-    portfolio: "Portfolio 2026 · Ostrava",
+    close: "Zavřít",
+    next: "Další fotka",
+    previous: "Předchozí fotka",
     metricsLabel: "Klíčové milníky",
   },
 };

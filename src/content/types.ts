@@ -73,7 +73,9 @@ export type Content = {
     bio: string;
     ctaProjects: string;
     ctaContact: string;
-    trustSecondary: string;
+    intro: string;
+    open: string;
+    scroll: string;
     metrics: Metric[];
   };
   highlight: {
@@ -97,7 +99,10 @@ export type Content = {
   };
   projects: {
     title: string;
-    lead: string;
+    grid: string;
+    list: string;
+    detail: string;
+    more: string;
     items: Project[];
     secondaryItems: Array<Project & { label: string }>;
     clientStudio: {
@@ -163,10 +168,16 @@ export type Content = {
     elsewhereLabel: string;
     note: string;
   };
-  gallery: {
-    recordTitle: string;
-    recordLead: string;
-    hardwareLabel: string;
+  about: string;
+  desktop: {
+    title: string;
+    start: string;
+    home: string;
+    minimize: string;
+    maximize: string;
+    restore: string;
+    show: string;
+    time: string;
   };
   logoCloud: {
     caption: string;
@@ -176,7 +187,9 @@ export type Content = {
     language: string;
     skip: string;
     nav: string;
-    portfolio: string;
+    close: string;
+    previous: string;
+    next: string;
     metricsLabel: string;
   };
 };

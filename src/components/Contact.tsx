@@ -1,76 +1,36 @@
 import type { Content } from "@/content/types";
 import { site } from "@/content/site";
-import { ArrowUpRight, MailIcon, SocialGlyph } from "@/components/icons";
-import { CopyEmail } from "@/components/CopyEmail";
-import { MessageForm } from "@/components/MessageForm";
+import { SocialGlyph } from "./icons";
+import { PixelIcon } from "./PixelIcon";
+import { CopyEmail } from "./CopyEmail";
+import { MessageForm } from "./MessageForm";
 
 export function Contact({ c }: { c: Content }) {
-  const github = site.socials.find((social) => social.icon === "github");
-  const credly = site.socials.find((social) => social.icon === "credly");
-
+  const { contact } = c;
   return (
-    <section id="contact" className="contact-section" aria-labelledby="contact-title">
-      <div className="wrap">
-        <div className="contact-heading">
-          <div>
-            <p className="section-kicker">{c.contact.title}</p>
-            <h2 id="contact-title">{c.contact.heading}</h2>
-          </div>
-          <p className="contact-lead">{c.contact.lead}</p>
-        </div>
-
-        <div className="contact-channels">
-          <div className="contact-channel">
-            <span className="channel-icon" aria-hidden="true">
-              <MailIcon />
-            </span>
-            <div>
-              <p className="channel-label">E-mail</p>
-              <a className="channel-value" href={`mailto:${site.email}`}>
-                {site.email}
-                <ArrowUpRight className="icon-sm" />
-              </a>
-              <div className="channel-action">
-                <CopyEmail email={site.email} label={c.contact.copy} copiedLabel={c.contact.copied} />
-              </div>
-            </div>
-          </div>
-
-          {github ? (
-            <a className="contact-channel" href={github.href} target="_blank" rel="noopener noreferrer">
-              <span className="channel-icon" aria-hidden="true">
-                <SocialGlyph name="github" />
-              </span>
-              <div>
-                <p className="channel-label">GitHub</p>
-                <span className="channel-value">
-                  @{github.handle}
-                  <ArrowUpRight className="icon-sm" />
-                </span>
-                <p className="channel-note">{c.contact.githubNote}</p>
-              </div>
-            </a>
-          ) : null}
-
-          {credly ? (
-            <a className="contact-channel" href={credly.href} target="_blank" rel="noopener noreferrer">
-              <span className="channel-icon" aria-hidden="true">
-                <SocialGlyph name="credly" />
-              </span>
-              <div>
-                <p className="channel-label">Credly</p>
-                <span className="channel-value">
-                  {credly.handle}
-                  <ArrowUpRight className="icon-sm" />
-                </span>
-                <p className="channel-note">{c.certifications.profile}</p>
-              </div>
-            </a>
-          ) : null}
-        </div>
-
-        <MessageForm c={c} />
+    <section id="contact" className="app-content" aria-labelledby="contact-title">
+      <h2 id="contact-title">
+        <PixelIcon name="mail" />
+        {contact.heading}
+      </h2>
+      <p className="app-lead">{contact.lead}</p>
+      <div className="mail-row">
+        <a href={`mailto:${site.email}`}>{site.email}</a>
+        <CopyEmail email={site.email} label={contact.copy} copiedLabel={contact.copied} />
       </div>
+      <ul className="networks" aria-label={contact.elsewhere}>
+        {site.socials
+          .filter((social) => social.icon !== "mail")
+          .map((social) => (
+            <li key={social.href}>
+              <a href={social.href} target="_blank" rel="noopener noreferrer" title={social.label}>
+                <SocialGlyph name={social.icon} />
+                {social.icon === "credly" ? social.label : social.handle}
+              </a>
+            </li>
+          ))}
+      </ul>
+      <MessageForm contact={contact} emailAddress={site.email} />
     </section>
   );
 }

@@ -1,24 +1,24 @@
-import type { Content } from "@/content/types";
+import type { Content, Locale } from "@/content/types";
+import { Certifications } from "./Certifications";
+import { PixelIcon } from "./PixelIcon";
 
-export function Skills({ c }: { c: Content }) {
+export function Skills({ c, locale }: { c: Content; locale: Locale }) {
   return (
-    <div className="skills-ledger">
-      <header className="skills-heading">
-        <h2 id="skills-heading">{c.skills.title}</h2>
-        <p>{c.skills.lead}</p>
-      </header>
+    <section className="app-content" id="skills" aria-labelledby="skills-heading">
+      <h2 id="skills-heading">
+        <PixelIcon name="terminal" />
+        {c.skills.title}
+      </h2>
+      <p className="app-lead">{c.skills.lead}</p>
       <dl className="skill-groups">
         {c.skills.items.map((group) => (
-          <div key={group.title} className="skill-group">
+          <div key={group.title}>
             <dt>{group.title}</dt>
-            <dd>
-              {group.items.map((item) => (
-                <span key={item}>{item}</span>
-              ))}
-            </dd>
+            <dd>{group.items.join(" · ")}</dd>
           </div>
         ))}
       </dl>
-    </div>
+      <Certifications c={c} locale={locale} />
+    </section>
   );
 }

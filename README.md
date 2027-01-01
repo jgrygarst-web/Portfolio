@@ -1,8 +1,7 @@
 # Portfolio — Jakub Grygar
 
 Osobní portfolio pro [grygar.me](https://grygar.me). Postavené v Next.js (App Router),
-TypeScriptu a Tailwind CSS. Jednoduchá jednostránka s česko-anglickou mutací,
-světlým a tmavým režimem a obsahem v jediném souboru.
+TypeScriptu a Tailwind CSS. Česká a anglická verze sdílejí rozhraní retro počítače se světlým i tmavým režimem.
 
 ## Spuštění
 
@@ -22,6 +21,12 @@ npm start
 ```
 
 ## Co web umí
+
+- Posunem dolů nebo kliknutím na počítač se otevře interaktivní plocha. Při zapnutém omezení pohybu systém přeskočí animaci přiblížení.
+- Ikony a nabídka Start otevírají okna. Dvojklik na titulkovou lištu přepíná velikost okna, tažením lze okno přesouvat. Na telefonu se okna otevírají přes celou plochu.
+- Escape postupně zavře detail, nabídku nebo aktivní okno. Na prázdné ploše vrátí návštěvníka na úvod.
+- Přímé odkazy `/#desktop`, `/#about`, `/#projects`, `/#client-web`, `/#competitions`, `/#skills` a `/#contact` fungují i na anglické cestě `/en`.
+- Kontaktní formulář otevře místní e-mailový klient s připravenou zprávou. Zprávu odešle až uživatel.
 
 - **Přepínač jazyka** v hlavičce (CS / EN). Čeština je na `/`, angličtina na `/en`,
   obě verze se generují jako samostatné statické stránky.
@@ -87,38 +92,13 @@ Skript přečte veřejné `badges.json` profilu
 do `public/badges/` a přepíše `src/data/credly.json`. Po přidání nového odznaku
 na Credly tedy stačí spustit tento příkaz a commitnout změny.
 
-### Přidání GitHubu
+## Rozhraní a grafika
 
-GitHub profil není v podkladech uvedený, proto na webu není. Stačí do
-`site.socials` v `src/content/site.ts` přidat:
-
-```ts
-{
-  label: "GitHub",
-  handle: "uzivatelske-jmeno",
-  href: "https://github.com/uzivatelske-jmeno",
-  icon: "github",
-},
-```
-
-a do `SocialIcon` / `SocialGlyph` doplnit ikonu. Ostatní se vykreslí samo.
-
-## Struktura
-
-```
-src/
-  app/            layout, česká a anglická stránka, globální styly, ikony, OG obrázek
-  components/     Portfolio, Header, Hero, Highlight, Competitions, Projects,
-                  Experience, Skills, Certifications, Education, Contact, Footer
-  content/        cs.ts, en.ts, site.ts, types.ts — veškerý text
-  data/           credly.json — certifikace
-public/
-  badges/         obrázky certifikací
-  CNAME           grygar.me pro GitHub Pages
-scripts/
-  sync-credly.mjs
-  generate-brand-images.py
-```
+- `src/components/Portfolio.tsx` sestavuje obsah jednotlivých aplikací.
+- `Desktop.tsx`, `AppWindow.tsx` a `DesktopIcon.tsx` řeší ovládání plochy, okna a ikony.
+- `useDesktopScroll.ts` a `HeroArt.tsx` používají společné souřadnice obrazovky. Při výměně renderu `public/images/jg-01.webp` je potřeba upravit také střed transformace v `desktop.css` a umístění řádků displeje v `globals.css`.
+- `src/app/desktop.css` obsahuje styly plochy a CRT obrazovky. Obsah oken stylují `projects.css` a `profile.css`.
+- `public/images/` obsahuje vlastní tapetu `meadow.webp`, fotografie, rendery a screenshoty projektů.
 
 ## Poznámky
 

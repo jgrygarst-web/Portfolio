@@ -17,6 +17,8 @@ const nextConfig: NextConfig = {
         partialPrefetching: true,
       }),
 
+  devIndicators: false,
+
   turbopack: {
     root: process.cwd(),
     rules: {

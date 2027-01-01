@@ -1,69 +1,52 @@
+import Image from "next/image";
 import type { Content } from "@/content/types";
-import { ArrowUpRight } from "@/components/icons";
+import { ArrowUpRight } from "./icons";
+import { PixelIcon } from "./PixelIcon";
 
 export function Competitions({ c }: { c: Content }) {
+  const { highlight: win, competitions } = c;
+  const [hackathon, ...other] = competitions.items;
   return (
-    <section id="competitions" className="record-block" aria-labelledby="competitions-title">
-      <header className="record-block__heading">
-        <h3 id="competitions-title">{c.competitions.title}</h3>
-        <p>{c.competitions.lead}</p>
-      </header>
-      <ol className="competition-list">
-        {c.competitions.items.map((item) => (
-          <li key={`${item.name}-${item.project}`} className="competition-row">
-            <div className="competition-main">
-              <h4>{item.name}</h4>
-              <p>
-                {item.place}
-                {item.year ? ` · ${item.year}` : ""}
-              </p>
-            </div>
-            <div className="competition-details">
-              {item.project ? (
-                <p className="competition-project">
-                  <span>{c.competitions.projectLabel}</span>
-                  <strong>{item.project}</strong>
-                  {item.href ? (
-                    <a
-                      href={item.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="competition-ext"
-                    >
-                      {item.linkLabel ?? item.project}
-                      <ArrowUpRight className="icon-xs" />
-                    </a>
-                  ) : null}
-                </p>
-              ) : null}
-              {item.description ? <p className="competition-description">{item.description}</p> : null}
-              {item.result ? <p className="competition-result">{item.result}</p> : null}
-            </div>
-          </li>
-        ))}
-      </ol>
-
-      {c.competitions.photos.length > 0 ? (
-        <div className="competition-gallery">
-          {c.competitions.photos.map((photo) => (
-            <figure key={photo.src} className="competition-photo-card">
-              <div className="competition-photo-frame">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={photo.src}
-                  alt={photo.alt}
-                  width={1280}
-                  height={800}
-                  loading="lazy"
-                  decoding="async"
-                />
-                <span className="photo-stamp">{photo.tag}</span>
-              </div>
-              <figcaption>{photo.caption}</figcaption>
+    <section className="app-content" id="competitions" aria-labelledby="competitions-title">
+      <h2 id="competitions-title">
+        <PixelIcon name="trophy" />
+        {competitions.title}
+      </h2>
+      <div id="record">
+        <article className="win" id="highlight">
+          <Image src={win.image} alt={win.imageAlt} width={1280} height={800} unoptimized />
+          <div>
+            <p className="eyebrow">{win.kicker}</p>
+            <h3>{win.title}</h3>
+            <p>{win.text}</p>
+            <strong>{hackathon.result}</strong>
+            <a className="record-link" href={win.ctaHref} target="_blank" rel="noopener noreferrer">
+              {win.ctaLabel} <ArrowUpRight />
+            </a>
+          </div>
+        </article>
+        <div className="photos">
+          {competitions.photos.map(({ src, alt, caption }) => (
+            <figure key={src}>
+              <Image src={src} alt={alt} width={1280} height={800} unoptimized />
+              <figcaption>{caption}</figcaption>
             </figure>
           ))}
         </div>
-      ) : null}
+        {other.map((item) => (
+          <article key={item.name} className="competition">
+            <p className="eyebrow">
+              {item.year} · {item.place}
+            </p>
+            <h3>{item.name}</h3>
+            <p>{item.description}</p>
+            <strong>{item.result}</strong>
+            <a className="record-link" href={item.href} target="_blank" rel="noopener noreferrer">
+              {item.project} <ArrowUpRight />
+            </a>
+          </article>
+        ))}
+      </div>
     </section>
   );
 }

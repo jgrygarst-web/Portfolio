@@ -2,10 +2,7 @@ import type { ReactNode, SVGProps } from "react";
 
 type IconProps = SVGProps<SVGSVGElement>;
 
-function StrokeIcon({
-  children,
-  ...props
-}: IconProps & { children: ReactNode }) {
+function StrokeIcon({ children, ...props }: IconProps & { children: ReactNode }) {
   return (
     <svg
       viewBox="0 0 24 24"
@@ -91,14 +88,6 @@ export function GithubIcon(props: IconProps) {
   );
 }
 
-export function LinkedinIcon(props: IconProps) {
-  return (
-    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" {...props}>
-      <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286ZM5.337 7.433a2.062 2.062 0 1 1 0-4.124 2.062 2.062 0 0 1 0 4.124ZM7.119 20.452H3.555V9h3.564v11.452ZM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0Z" />
-    </svg>
-  );
-}
-
 export function InstagramIcon(props: IconProps) {
   return (
     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" {...props}>
@@ -110,12 +99,10 @@ export function InstagramIcon(props: IconProps) {
 export function SocialGlyph({
   name,
   ...props
-}: IconProps & { name: "github" | "linkedin" | "credly" | "instagram" | "mail" }) {
+}: IconProps & { name: "github" | "credly" | "instagram" | "mail" }) {
   switch (name) {
     case "github":
       return <GithubIcon {...props} />;
-    case "linkedin":
-      return <LinkedinIcon {...props} />;
     case "credly":
       return <CredlyIcon {...props} />;
     case "instagram":
@@ -131,49 +118,6 @@ export function TrophyIcon(props: IconProps) {
       <path d="M8 4h8v5a4 4 0 0 1-8 0V4Z" />
       <path d="M8 5H5v2a3 3 0 0 0 3 3M16 5h3v2a3 3 0 0 1-3 3" />
       <path d="M12 13v4M8.5 20h7M9.5 20c0-1.5 1-2 2.5-2s2.5.5 2.5 2" />
-    </StrokeIcon>
-  );
-}
-
-export function FolderIcon(props: IconProps) {
-  return (
-    <StrokeIcon {...props}>
-      <path d="M3.5 7.5A1.5 1.5 0 0 1 5 6h4l2 2.5h8A1.5 1.5 0 0 1 20.5 10v7a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 17V7.5Z" />
-    </StrokeIcon>
-  );
-}
-
-export function BriefcaseIcon(props: IconProps) {
-  return (
-    <StrokeIcon {...props}>
-      <rect x="3" y="7.5" width="18" height="12" rx="2" />
-      <path d="M9 7.5V6a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 6v1.5M3 12.5h18" />
-    </StrokeIcon>
-  );
-}
-
-export function ToolIcon(props: IconProps) {
-  return (
-    <StrokeIcon {...props}>
-      <path d="m14.5 6.5 3-3a4.5 4.5 0 0 0-6 6L4 17a2.1 2.1 0 0 0 3 3l7.5-7.5a4.5 4.5 0 0 0 6-6l-3 3-3-1-1-3Z" />
-    </StrokeIcon>
-  );
-}
-
-export function BadgeIcon(props: IconProps) {
-  return (
-    <StrokeIcon {...props}>
-      <circle cx="12" cy="9" r="5" />
-      <path d="m8.2 13.5-1.4 6L12 17l5.2 2.5-1.4-6" />
-    </StrokeIcon>
-  );
-}
-
-export function CapIcon(props: IconProps) {
-  return (
-    <StrokeIcon {...props}>
-      <path d="M3 9.5 12 5l9 4.5-9 4.5-9-4.5Z" />
-      <path d="M7 11.5V16c0 1.4 2.2 2.5 5 2.5s5-1.1 5-2.5v-4.5M21 10v4" />
     </StrokeIcon>
   );
 }
@@ -251,4 +195,39 @@ export function ProjectGlyph({
         </StrokeIcon>
       );
   }
+}
+
+export function Arrow(props: IconProps) {
+  return (
+    <StrokeIcon {...props}>
+      <path d="M4 12h16m-7-7 7 7-7 7" />
+    </StrokeIcon>
+  );
+}
+
+export function CloseIcon(props: IconProps) {
+  return (
+    <StrokeIcon {...props}>
+      <path d="m5 5 14 14m0-14L5 19" />
+    </StrokeIcon>
+  );
+}
+
+export function GridIcon(props: IconProps) {
+  return (
+    <StrokeIcon {...props}>
+      <rect x="3.5" y="3.5" width="6.5" height="6.5" rx="1" />
+      <rect x="14" y="3.5" width="6.5" height="6.5" rx="1" />
+      <rect x="3.5" y="14" width="6.5" height="6.5" rx="1" />
+      <rect x="14" y="14" width="6.5" height="6.5" rx="1" />
+    </StrokeIcon>
+  );
+}
+
+export function ListIcon(props: IconProps) {
+  return (
+    <StrokeIcon {...props}>
+      <path d="M4 5.5h16M4 12h16M4 18.5h16" />
+    </StrokeIcon>
+  );
 }
