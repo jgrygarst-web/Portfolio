@@ -57,8 +57,8 @@ root.classList.add("js");
 try {
   const theme=localStorage.getItem("theme");
   root.classList.toggle("dark",theme ? theme==="dark" : matchMedia("(prefers-color-scheme: dark)").matches);
-  const crt=localStorage.getItem("crt-softness");
-  if(crt!==null && +crt>=0 && +crt<=100) root.style.setProperty("--softness",String(+crt));
+  const crt=localStorage.getItem("crt-level");
+  if(crt!==null && +crt>=0 && +crt<=100) root.style.setProperty("--crt-level",String(+crt));
   root.classList.toggle("no-lines",localStorage.getItem("crt-scanlines")==="off");
 } catch {}`;
 

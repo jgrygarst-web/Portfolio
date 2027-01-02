@@ -1,62 +1,29 @@
-/* A single optical pass per visible surface. Modal dialogs render in the top layer. */
-:root {
-  --softness: 60;
-  --spot: calc(var(--softness) * .011px);
-  --raster:
-    repeating-linear-gradient(0deg, #14285310 0 1px, #f8fbff06 1px 2px, transparent 2px 3px),
-    repeating-linear-gradient(90deg, #ff220005 0 1px, #22ee6604 1px 2px, #0000ff05 2px 3px);
-}
-:root.no-lines { --raster: linear-gradient(transparent, transparent); }
-.js :is(.xp, .intro) {
-  background: linear-gradient(155deg, #252733, #0b0c11 45%, #050608 93%);
-}
-.js :is(.welcome-glass, .xp-glass, .project-dialog[open]) {
-  filter: blur(var(--spot)) saturate(1.075) contrast(1.017);
-}
-.js .intro::after, .js .xp::after, .project-dialog[open]::after {
+/* A cheap static phosphor mask. Moving a window never filters the whole display. */
+:root { --crt-level: 50; }
+.js .xp::after, .project-dialog[open]::after {
   content: "";
   position: absolute;
   pointer-events: none;
   z-index: 99;
   inset: var(--rim);
-  clip-path: url(#tube);
-  border-radius: var(--glass) / calc(var(--glass) * .87);
-  box-shadow: inset 0 0 0 2px #03071aa6, inset 0 0 16px #02061acc, inset 0 0 6vmin #08173871;
-  background:
-    var(--raster),
-    url("/images/phosphor.svg"),
-    radial-gradient(ellipse 75% 44% at 26% -10%, #ffffff42, transparent 63%),
-    radial-gradient(ellipse 76% 85% at 50% 50%, transparent 58%, #03102a20 87%, #0306197d);
+  border-radius: var(--glass) / calc(var(--glass) * .85);
+  background-image: linear-gradient(transparent 66.67%, #081f5240 66.67%);
+  background-size: 100% 3px;
+  opacity: calc(var(--crt-level) * .006);
 }
-.js .xp:has(.xp-window:not([hidden]))::after, .js .intro::after { opacity: .8; }
-.project-dialog[open]::after {
-  inset: 0;
-  clip-path: none;
-  border-radius: inherit;
-  box-shadow: inset 0 0 12px #16448727;
-  opacity: .78;
-  background: var(--raster), url("/images/phosphor.svg");
-}
-/* Light catching the curved edges of the glass, above the raster. */
-.js .intro::before, .js .xp::before {
+.js .xp::before {
   content: "";
-  pointer-events: none;
   position: absolute;
+  z-index: 98;
   inset: var(--rim);
-  z-index: 100;
-  clip-path: url(#tube);
-  background:
-    radial-gradient(ellipse 59% 12% at 40% -8%, #fff8, transparent),
-    radial-gradient(ellipse 4% 78% at -3% 39%, #cbe4ff75, transparent),
-    radial-gradient(ellipse 5% 90% at 104% 35%, #cbe4ff66, transparent);
+  border-radius: var(--glass) / calc(var(--glass) * .85);
+  pointer-events: none;
+  box-shadow: inset 0 0 1px 1px #0008, inset 0 0 14px #07122b66;
 }
-@media (min-resolution: 1.5dppx), (max-width: 720px) {
-  :root { --spot: calc(var(--softness) * .0095px); }
-}
+.project-dialog[open]::after { inset: 0; border-radius: inherit; }
+.no-lines .xp::after, .no-lines .project-dialog[open]::after { display: none; }
 @media (prefers-contrast: more), (forced-colors: active) {
-  .js :is(.welcome-glass,.xp-glass,.project-dialog[open]) { filter: none; }
-  .js :is(.intro,.xp,.project-dialog[open])::before,
-  .js :is(.intro,.xp,.project-dialog[open])::after { display: none; }
+  .js .xp::before, .js .xp::after, .project-dialog[open]::after { display: none; }
 }
 
 @supports not selector(:popover-open) {
@@ -64,7 +31,7 @@
 }
 
 /* The small monitor next to the clock opens display properties. */
-.display-toggle svg { filter: drop-shadow(1px 1px 1px #02306880); }
+
 .display-properties {
   position: fixed;
   inset: auto calc(var(--rim) + 10px) calc(var(--bar) + var(--rim) + 4px) auto;
@@ -78,7 +45,6 @@
   padding: 0 4px 4px;
   background: #0856d9;
   box-shadow: 1px 4px 15px #09193f64;
-  filter: blur(min(var(--spot), .48px));
 }
 .display-properties .xp-titlebar { cursor: auto; }
 .display-body { padding: 14px; background: var(--chrome); accent-color: #145ccc; }

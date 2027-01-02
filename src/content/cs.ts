@@ -20,7 +20,6 @@ export const cs: Content = {
     ctaProjects: "Moje projekty",
     ctaContact: "Kontakt",
     open: "Otevřít plochu",
-    scroll: "Scrolluj na plochu",
     metrics: [
       {
         value: "2× 1. místo",
@@ -392,7 +391,7 @@ export const cs: Content = {
   desktop: {
     screen: {
       title: "Nastavení obrazovky",
-      softness: "Rozmazání obrazu",
+      intensity: "Intenzita řádkování",
       lines: "Řádkování CRT",
       reset: "Výchozí",
     },

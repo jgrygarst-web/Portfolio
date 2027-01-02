@@ -1,0 +1,12 @@
+.icon {
+  container-type: inline-size;
+  overflow: hidden;
+  image-rendering: pixelated;
+}
+
+/* Each 32px column has a 20px version immediately below its large icon. */
+@container (max-width: 26px) {
+  .icon > image {
+    transform: scale(1.6) translateY(-100%);
+  }
+}

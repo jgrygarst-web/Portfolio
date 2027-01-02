@@ -18,18 +18,31 @@ function ProjectCard({
   cover?: { src: string; alt: string };
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
+  const [opened, setOpened] = useState(false);
   const titleId = `detail-${project.icon}`;
-  const image = cover?.src ?? project.image;
+  const thumbnail = (cover?.src ?? project.image)?.replace(
+    /^\/images\/([^/]+)\.jpg$/,
+    "/images/thumbs/$1.webp",
+  );
+  const detailImage = project.image && (
+    <Image
+      src={project.image}
+      alt={project.imageAlt ?? project.title}
+      width={1280}
+      height={800}
+      unoptimized
+    />
+  );
 
   return (
     <article className="project-file">
       <div className="file-preview">
-        {image && (
+        {thumbnail && (
           <Image
-            src={image}
+            src={thumbnail}
             alt={cover?.alt ?? project.imageAlt ?? project.title}
-            width={1280}
-            height={800}
+            width={640}
+            height={400}
             unoptimized
           />
         )}
@@ -46,7 +59,10 @@ function ProjectCard({
             type="button"
             aria-label={`${labels.detail} – ${project.title}`}
             aria-haspopup="dialog"
-            onClick={() => dialog.current?.showModal()}
+            onClick={() => {
+              setOpened(true);
+              dialog.current?.showModal();
+            }}
           >
             {project.title}
           </button>
@@ -75,15 +91,7 @@ function ProjectCard({
             </button>
           </div>
           <div className="detail-main" tabIndex={0}>
-            {project.image && (
-              <Image
-                src={project.image}
-                alt={project.imageAlt ?? project.title}
-                width={1280}
-                height={800}
-                unoptimized
-              />
-            )}
+            {opened ? detailImage : <noscript>{detailImage}</noscript>}
             <div className="detail-body">
               <p className="eyebrow">
                 {(project.icon === "vr" || project.icon === "band") && <DesktopIcon name="competitions" />}

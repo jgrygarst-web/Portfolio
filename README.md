@@ -22,14 +22,14 @@ npm start
 
 ## Co web umí
 
-- Posunem dolů nebo kliknutím na počítač se otevře interaktivní plocha. Při zapnutém omezení pohybu systém přeskočí animaci přiblížení.
-- Barevná ikonka monitoru u hodin otevře nastavení obrazu. Posuvník ovládá rozmazání a zaškrtávací políčko zapíná řádkování CRT. Volby zůstanou v prohlížeči i po změně jazyka. Při zapnutém vysokém kontrastu se efekty vypnou.
+- Web se otevře přímo na ploše. Úvodní okno zavře křížek, Escape, posun kolečka, přejetí prstem nahoru nebo tlačítko Otevřít plochu. Vrátí se šipkou vpravo u hodin nebo přes nabídku Start.
+- Barevná ikonka monitoru u hodin otevře nastavení obrazu. Posuvník mění intenzitu řádkování CRT, které lze i úplně vypnout. Volby zůstanou v prohlížeči i po změně jazyka. Při zapnutém vysokém kontrastu se efekty vypnou.
 - Ikony a nabídka Start otevírají okna. Dvojklik na titulkovou lištu přepíná velikost okna, tažením lze okno přesouvat. Na telefonu se okna otevírají přes celou plochu.
 - Escape postupně zavře detail, nabídku nebo aktivní okno. Na prázdné ploše vrátí návštěvníka na úvod.
 - Přímé odkazy `/#desktop`, `/#about`, `/#projects`, `/#client-web`, `/#competitions`, `/#skills` a `/#contact` fungují i na anglické cestě `/en`.
 - Kontaktní formulář otevře místní e-mailový klient s připravenou zprávou. Zprávu odešle až uživatel.
 
-- **Přepínač jazyka** v hlavičce (CS / EN). Čeština je na `/`, angličtina na `/en`,
+- **Přepínač jazyka** na hlavním panelu (CS / EN). Čeština je na `/`, angličtina na `/en`,
   obě verze se generují jako samostatné statické stránky.
 - **Přepínač světlého a tmavého režimu.** Volba se ukládá do `localStorage`, při
   prvním načtení se řídí systémovým nastavením a díky skriptu v `<head>` stránka
@@ -97,7 +97,8 @@ na Credly tedy stačí spustit tento příkaz a commitnout změny.
 
 - `src/components/Portfolio.tsx` sestavuje obsah jednotlivých aplikací.
 - `Desktop.tsx`, `AppWindow.tsx` a `DesktopIcon.tsx` řeší ovládání plochy, okna a ikony.
-- `useDesktopScroll.ts` a `HeroArt.tsx` používají společné souřadnice obrazovky. Při výměně renderu `public/images/jg-01.webp` je potřeba upravit také střed transformace v `desktop.css` a umístění řádků displeje v `globals.css`.
+- `Hero.tsx` a `welcome.css` tvoří uvítací okno. Malý bitmapový font `public/fonts/grygar.woff2` obsahuje pouze znaky jména. Ikony používají dvě velikosti ve společném souboru `desktop-icons.png`.
+- Pro úsporu dat mají tapety rozměry 640 × 400 px. Při přidání projektu je potřeba uložit i 640 × 400px náhled `public/images/thumbs/<název>.webp` s názvem shodným s původním JPG souborem. Velká fotka se načte při otevření detailu.
 - `src/app/desktop.css` obsahuje styly plochy. Efekt obrazovky a nastavení obrazu najdeš v `src/app/crt.css` a `DisplaySettings.tsx`. Obsah oken stylují `projects.css` a `profile.css`.
 - `public/images/` obsahuje vlastní tapetu `meadow.webp`, fotografie, rendery a screenshoty projektů.
 

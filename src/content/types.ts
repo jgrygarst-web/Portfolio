@@ -75,7 +75,6 @@ export type Content = {
     ctaContact: string;
     intro: string;
     open: string;
-    scroll: string;
     metrics: Metric[];
   };
   highlight: {
@@ -172,7 +171,7 @@ export type Content = {
   desktop: {
     screen: {
       title: string;
-      softness: string;
+      intensity: string;
       lines: string;
       reset: string;
     };

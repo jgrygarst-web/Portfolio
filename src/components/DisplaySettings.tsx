@@ -29,15 +29,16 @@ export function DisplaySettings({ labels, close }: { labels: DisplayLabels; clos
   function apply(reset = false) {
     const root = document.documentElement;
     if (reset) {
-      root.style.removeProperty("--softness");
+      root.style.removeProperty("--crt-level");
       root.classList.remove("no-lines");
       readSettings();
     } else {
-      root.style.setProperty("--softness", slider.current!.value);
+      root.style.setProperty("--crt-level", slider.current!.value);
       root.classList.toggle("no-lines", !lines.current!.checked);
     }
+    slider.current!.disabled = !lines.current!.checked;
     try {
-      localStorage.setItem("crt-softness", slider.current!.value);
+      localStorage.setItem("crt-level", slider.current!.value);
       localStorage.setItem("crt-scanlines", lines.current!.checked ? "on" : "off");
     } catch {
       // The current page still reflects the choice if storage is unavailable.
@@ -46,8 +47,9 @@ export function DisplaySettings({ labels, close }: { labels: DisplayLabels; clos
 
   function readSettings() {
     const root = document.documentElement;
-    slider.current!.value = getComputedStyle(root).getPropertyValue("--softness").trim();
+    slider.current!.value = getComputedStyle(root).getPropertyValue("--crt-level").trim();
     lines.current!.checked = !root.classList.contains("no-lines");
+    slider.current!.disabled = !lines.current!.checked;
   }
 
   return (
@@ -77,7 +79,7 @@ export function DisplaySettings({ labels, close }: { labels: DisplayLabels; clos
       </div>
       <div className="display-body">
         <label className="display-scale">
-          {labels.softness}
+          {labels.intensity}
           <input ref={slider} type="range" min="0" max="100" step="5" onChange={() => apply()} />
         </label>
         <label className="display-lines">

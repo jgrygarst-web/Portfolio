@@ -20,7 +20,6 @@ export const en: Content = {
     ctaProjects: "My projects",
     ctaContact: "Contact",
     open: "Open desktop",
-    scroll: "Scroll to desktop",
     metrics: [
       {
         value: "2× 1st Place",
@@ -392,7 +391,7 @@ export const en: Content = {
   desktop: {
     screen: {
       title: "Display properties",
-      softness: "Screen blur",
+      intensity: "Scanline intensity",
       lines: "CRT scanlines",
       reset: "Restore defaults",
     },
